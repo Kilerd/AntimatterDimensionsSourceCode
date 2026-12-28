@@ -110,7 +110,7 @@ export default {
 }
 
 .c-mobile-top-bar__antimatter .c-game-header__antimatter {
-  font-size: 20px;
+  font-size: clamp(15px, 5.1vw, 20px);
   font-weight: bold;
 }
 

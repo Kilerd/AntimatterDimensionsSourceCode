@@ -177,5 +177,21 @@
   "src/components/ui-modes/modern/ModernUi.vue": {
     "Hide Black Holes ▲": "收起黑洞 ▲",
     "Black Holes ▼": "黑洞 ▼"
+  },
+  "src/components/tabs/statistics/matter-scale.js": {
+    "make": "组成",
+    "fill": "装满",
+    "protons": "个质子",
+    "nuclei": "个原子核",
+    "viruses": "个病毒",
+    "teaspoons": "个茶匙",
+    "fridge-freezers": "台冰箱",
+    "nebulas": "个星云",
+    "galaxies": "个星系",
+    "Infinity Dimensions": "个无限维度",
+    "Time Dimensions": "个时间维度"
+  },
+  "src/core/secret-formula/eternity/time-studies/ec-time-studies.js": {
+    "antimatter": "反物质"
   }
 }
