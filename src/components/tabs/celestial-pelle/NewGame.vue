@@ -102,7 +102,7 @@ export default {
 }
 
 .c-new-game-button {
-  font-family: Typewriter;
+  font-family: Typewriter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   background: grey;
   border: black;
   border-radius: var(--var-border-radius, 0.5rem);

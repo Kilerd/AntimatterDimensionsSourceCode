@@ -15,6 +15,8 @@ export default {
       clickedGlyphId: null,
       glyphSacrificeUnlocked: false,
       protectedRows: 0,
+      tapStart: null,
+      lastTap: { id: -1, time: 0 },
     };
   },
   computed: {
@@ -70,6 +72,21 @@ export default {
         if (idx !== -1) Glyphs.equip(glyph, idx);
       }
     },
+    // GlyphComponent uses taps for its tooltip and suppresses the clicks, so double taps have to be recognized here
+    touchStart(event) {
+      const touch = event.changedTouches[0];
+      this.tapStart = { x: touch.clientX, y: touch.clientY };
+    },
+    touchEnd(index, event) {
+      const touch = event.changedTouches[0], start = this.tapStart, id = this.inventory[index]?.id ?? -1;
+      this.tapStart = null;
+      if (!start || Math.hypot(touch.clientX - start.x, touch.clientY - start.y) > 10) return;
+      const isDoubleTap = id !== -1 && this.lastTap.id === id && Date.now() - this.lastTap.time < 400;
+      this.lastTap = { id: isDoubleTap ? -1 : id, time: Date.now() };
+      if (!isDoubleTap) return;
+      const slot = Glyphs.active.indexOf(null);
+      if (slot !== -1) Glyphs.equip(Glyphs.findById(id), slot);
+    },
     glyphsChanged() {
       this.inventory = Glyphs.inventory.map(GlyphGenerator.copy);
     },
@@ -101,6 +118,8 @@ export default {
         :class="slotClass(toIndex(row, col))"
         @dragover="allowDrag"
         @drop="drop(toIndex(row, col), $event)"
+        @touchstart="touchStart"
+        @touchend="touchEnd(toIndex(row, col), $event)"
       >
         <GlyphComponent
           v-if="inventory[toIndex(row, col)]"

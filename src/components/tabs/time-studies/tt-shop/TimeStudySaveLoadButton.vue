@@ -55,6 +55,11 @@ export default {
       const presetName = this.name ? `Study preset "${this.name}"` : "Study preset";
       GameUI.notify.eternity(`${presetName} saved in slot ${this.saveslot}`);
     },
+    handleClick() {
+      // Without a mouse to hover with, tapping the button opens the menu, which has its own entry for loading
+      if (this.$viewModel.isMobile) return;
+      this.load();
+    },
     load() {
       this.hideContextMenu();
       if (this.preset.studies) {
@@ -103,7 +108,7 @@ export default {
       <button
         class="l-tt-save-load-btn c-tt-buy-button c-tt-buy-button--unlocked"
         @click.shift.exact="save"
-        @click.exact="load"
+        @click.exact="handleClick"
       >
         {{ displayName }}
       </button>
@@ -189,7 +194,7 @@ export default {
 
 .c-tt-save-load-btn__menu {
   text-align: left;
-  font-family: Typewriter;
+  font-family: Typewriter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   font-size: 1.4rem;
   font-weight: bold;
   color: white;
@@ -214,7 +219,7 @@ export default {
 
 .c-tt-save-load-btn__menu-rename {
   text-align: left;
-  font-family: Typewriter;
+  font-family: Typewriter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   font-size: 1.4rem;
   font-weight: bold;
   border: none;

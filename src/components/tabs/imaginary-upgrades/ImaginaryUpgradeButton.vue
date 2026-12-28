@@ -134,6 +134,7 @@ export default {
     <div
       v-if="canBeLocked"
       class="o-requirement-lock"
+      @click="toggleLock(upgrade)"
     >
       <i
         v-if="hasRequirementLock"

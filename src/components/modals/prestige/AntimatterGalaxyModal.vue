@@ -36,7 +36,7 @@ export default {
       if (InfinityChallenge(3).isRunning) {
         tickspeedFixed = `Infinity Challenge ${InfinityChallenge(3).id}`;
       } else if (Ra.isRunning) {
-        tickspeedFixed = `${Ra.displayName}'s Reality`;
+        tickspeedFixed = `${localizedName(Ra.displayName)}'s Reality`;
       }
       const tickspeedInfo = (tickspeedFixed === "")
         ? "you will receive a small boost to Tickspeed Upgrades."

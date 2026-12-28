@@ -94,7 +94,7 @@ export default {
       </div>
       <div class="l-h2p-info">
         <div class="c-h2p-body--title">
-          {{ activeTab.name }}
+          {{ activeTab.alias }}
         </div>
         <div
           id="h2p-body"

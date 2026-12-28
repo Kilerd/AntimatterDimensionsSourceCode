@@ -106,7 +106,7 @@ class QuoteLine {
   }
 
   get celestialName() {
-    return Celestials[this._parent.celestial].displayName;
+    return localizedName(Celestials[this._parent.celestial].displayName);
   }
 }
 

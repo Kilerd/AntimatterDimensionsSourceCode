@@ -43,7 +43,7 @@ export default {
 <style scoped>
 .c-custom-save-name__input {
   text-align: center;
-  font-family: Typewriter;
+  font-family: Typewriter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   font-size: 1.3rem;
   font-weight: bold;
   border: 0.1rem solid black;

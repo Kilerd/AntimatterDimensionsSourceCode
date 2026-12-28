@@ -25,11 +25,26 @@ export default {
       bigCrunch: false,
       hasReality: false,
       newGameKey: "",
+      showDetails: false,
     };
   },
   computed: {
     news() {
       return this.$viewModel.news;
+    },
+    isMobile() {
+      return this.$viewModel.isMobile;
+    },
+    // Tabs other than the dimensions don't need production details on small screens
+    headerClass() {
+      return { "l-mobile-compact-header": this.isMobile && this.$viewModel.tab !== "dimensions" };
+    },
+    // The controls for black holes take up a lot of space on small screens, so they are only shown on demand
+    hasDetailsToggle() {
+      return this.isMobile && this.hasReality;
+    },
+    detailsVisible() {
+      return !this.hasDetailsToggle || this.showDetails;
     },
     topMargin() {
       return this.$viewModel.news ? "" : "margin-top: 3.9rem";
@@ -72,13 +87,20 @@ export default {
         v-if="!bigCrunch"
         class="tab-container"
       >
-        <HeaderPrestigeGroup />
+        <HeaderPrestigeGroup :class="headerClass" />
         <div class="information-header">
           <HeaderChallengeDisplay />
           <HeaderChallengeEffects />
           <GameSpeedDisplay v-if="hasReality" />
-          <br v-if="hasReality">
-          <HeaderBlackHole />
+          <button
+            v-if="hasDetailsToggle"
+            class="c-mobile-details-toggle"
+            @click="showDetails = !showDetails"
+          >
+            {{ showDetails ? "Hide Black Holes ▲" : "Black Holes ▼" }}
+          </button>
+          <br v-else-if="hasReality">
+          <HeaderBlackHole v-if="detailsVisible" />
         </div>
         <slot />
       </div>

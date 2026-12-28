@@ -1,0 +1,82 @@
+{
+ "src/components/ui-modes/HeaderChallengeDisplay.vue": {
+  "Time Dilation": "时间膨胀",
+  "Eternity Challenge {0}": "永恒挑战 {0}",
+  "Infinity Challenge {0}": "无限挑战 {0}",
+  "Infinity Challenge": "无限挑战",
+  "Eternity Challenge": "永恒挑战"
+ },
+ "src/components/ui-modes/prestige-header/HeaderCenterContainer.vue": {
+  "antimatter.": "反物质。"
+ },
+ "src/components/ui-modes/prestige-header/BigCrunchButton.vue": {
+  "antimatter": "反物质"
+ },
+ "src/components/ui-modes/prestige-header/EternityButton.vue": {
+  "completion": "次完成"
+ },
+ "src/components/ui-modes/prestige-header/RealityButton.vue": {
+  "antimatter": "反物质"
+ },
+ "src/core/automator/automator-commands.js": {
+  "second": "秒",
+  "study": "个研究"
+ },
+ "src/core/timespan.js": {
+  "{0} seconds": "{0} 秒"
+ },
+ "src/components/modals/prestige/EternityModal.vue": {
+  "completion": "次完成"
+ },
+ "src/components/modals/prestige/RealityModal.vue": {
+  "level": "级"
+ },
+ "src/components/tabs/automator/AutomatorBlocks.vue": {
+  "brown": "棕色",
+  "teal": "青色"
+ },
+ "src/components/tabs/automator/AutomatorDocs.vue": {
+  "error": "个错误"
+ },
+ "src/components/tabs/automator/AutomatorErrorPage.vue": {
+  "error": "个错误"
+ },
+ "src/components/tabs/automator/AutomatorDocsCommandList.vue": {
+  "underlined": "带下划线",
+  "required": "必填",
+  "without": "不带"
+ },
+ "src/components/tabs/automator/AutomatorDocsIntroPage.vue": {
+  "page.": "页面。",
+  "and": "和",
+  "or": "或"
+ },
+ "src/components/tabs/automator/AutomatorScriptDropdownEntryList.vue": {
+  "viewing": "查看中",
+  "running": "运行中",
+  "paused": "已暂停"
+ },
+ "src/components/tabs/automator/AutomatorTab.vue": {
+  "command": "个命令"
+ },
+ "src/components/tabs/glyphs/CurrentGlyphEffects.vue": {
+  "or": "或"
+ },
+ "src/components/tabs/glyphs/EquippedGlyphs.vue": {
+  "undo": "撤销"
+ },
+ "src/components/tabs/glyphs/RealityReminder.vue": {
+  "collapse": "收起",
+  "expand": "展开",
+  "thing": "件事"
+ },
+ "src/components/tabs/glyphs/sidebar/AutoSacrificeEffectTab.vue": {
+  "all": "全部"
+ },
+ "src/components/tabs/glyphs/sidebar/GlyphFilterPanel.vue": {
+  "current": "当前"
+ },
+ "src/components/tabs/glyphs/sidebar/GlyphProtectedRowButtonGroup.vue": {
+  "row": "行"
+ }
+}

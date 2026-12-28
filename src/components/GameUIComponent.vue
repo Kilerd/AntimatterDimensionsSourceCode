@@ -26,7 +26,7 @@ export default {
       return this.$viewModel;
     },
     isThemeS12() {
-      return this.view.theme === "S12";
+      return this.view.theme === "S12" && !this.view.isMobile;
     },
     uiLayout() {
       if (this.isThemeS12) return "S12Ui";

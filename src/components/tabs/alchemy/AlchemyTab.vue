@@ -24,6 +24,7 @@ export default {
       allReactionsDisabled: false,
       // Used to force a re-render of reaction lines when reality glyphs are created
       realityAmount: 0,
+      isTouched: false,
     };
   },
   computed: {
@@ -75,7 +76,13 @@ export default {
       const maxRadius = this.layout.orbits.map(o => o.radius).max();
       return `${(orbit.radius / maxRadius * 50)}%`;
     },
+    // Browsers simulate mouse events right before a tap's click; without this the first tap on a resource would already
+    // toggle its reaction instead of only showing its information
+    handleTouchStart() {
+      this.isTouched = true;
+    },
     handleMouseEnter(node) {
+      if (this.isTouched) return;
       this.infoResourceId = node.resource.id;
       if (node.resource.isUnlocked) {
         this.focusedResourceId = node.resource.id;
@@ -231,6 +238,7 @@ export default {
     <div
       class="l-alchemy-circle"
       :style="circleStyle"
+      @touchstart="handleTouchStart"
     >
       <span
         v-if="isDoomed"

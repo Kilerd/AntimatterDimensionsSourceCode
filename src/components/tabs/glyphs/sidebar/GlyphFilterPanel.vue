@@ -70,6 +70,7 @@ export default {
     }
   },
   methods: {
+    localizedName,
     update() {
       this.effectCount = player.reality.glyphs.filter.simple;
       this.mode = AutoGlyphProcessor.scoreMode;
@@ -166,7 +167,7 @@ export default {
       this.setRarityThreshold(type, newRarity);
     },
     showFilterHowTo() {
-      ui.view.h2pForcedTab = GameDatabase.h2p.tabs.filter(tab => tab.name === "Advanced Glyph Mechanics")[0];
+      ui.view.h2pForcedTab = GameDatabase.h2p.tabs.filter(tab => tab.key === "advancedGlyphs")[0];
       Modal.h2p.show();
     },
     getSymbol(type) {
@@ -302,7 +303,7 @@ export default {
         <span
           v-for="type in glyphTypes"
           :key="type.id"
-          v-tooltip="type.id.capitalize()"
+          v-tooltip="localizedName(type.id.capitalize())"
           class="l-glyph-sacrifice-options__advanced-type-select c-glyph-sacrifice-options__advanced-type-select"
           :style="advancedTypeSelectStyle(type)"
           @click="advancedType=type.id"
@@ -343,7 +344,7 @@ export default {
         <span
           v-for="type in glyphTypes"
           :key="type.id"
-          v-tooltip="type.id.capitalize()"
+          v-tooltip="localizedName(type.id.capitalize())"
           class="l-glyph-sacrifice-options__advanced-type-select c-glyph-sacrifice-options__advanced-type-select"
           :style="advancedTypeSelectStyle(type)"
           @click="advancedType=type.id"

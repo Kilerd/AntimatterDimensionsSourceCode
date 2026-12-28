@@ -147,7 +147,7 @@ export default {
 }
 
 .o-pelle-button {
-  font-family: Typewriter;
+  font-family: Typewriter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   color: var(--color-text);
   background: var(--color-text-inverted);
   border: 0.1rem solid var(--color-pelle--base);

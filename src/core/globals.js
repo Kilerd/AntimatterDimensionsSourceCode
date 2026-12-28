@@ -41,6 +41,7 @@ export * from "./automator";
 export * from "./player-progress";
 export * from "./modal";
 export * from "./themes";
+export * from "./mobile";
 export * from "./options";
 export * from "./ui";
 

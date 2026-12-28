@@ -45,7 +45,10 @@ export default {
     },
     styleObject() {
       return {
-        "background-position": `-${(this.achievement.column - 1) * 104}px -${(this.achievement.row - 1) * 104}px`
+        "background-position": `-${(this.achievement.column - 1) * 104}px -${(this.achievement.row - 1) * 104}px`,
+        // Position within the sprite sheet, used by the small screen layout to scale the image
+        "--achievement-column": this.achievement.column - 1,
+        "--achievement-row": this.achievement.row - 1
       };
     },
     classObject() {

@@ -1292,6 +1292,7 @@ ${Ra.unlocks.glyphEffectCount.canBeApplied
       tab: "celestials/effarig"
     }, {
       name: "Advanced Glyph Mechanics",
+      key: "advancedGlyphs",
       info: () => `
 Glyph level Adjustment is purchasable for ${format(GameDatabase.celestials.effarig.unlocks.adjuster.cost)} Relic
 Shards. This allows you to set weights for each resource (EP, DT, Replicanti, Eternities), in how much they affect the
@@ -1997,6 +1998,10 @@ Rifts once the current cap has been reached.`,
           }
         }
       }
+    }
+    // Words aren't separated by spaces in Chinese, so titles are matched directly as well
+    for (const tab of h2p.tabs) {
+      if (`${tab.name} ${tab.alias}`.toLowerCase().includes(truncatedQuery.toLowerCase())) relevances[tab.id] = 0;
     }
     const results = h2p.tabs.filter(x => relevances[x.id] < 0.9)
       .map(x => ({ tab: x, relevance: relevances[x.id] }));

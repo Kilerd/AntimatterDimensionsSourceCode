@@ -14,7 +14,7 @@ class RaUnlockState extends BitUpgradeState {
   }
 
   get requirementText() {
-    const pet = this.pet.name;
+    const pet = localizedName(this.pet.name);
     return this.level === 1
       ? `Unlock ${pet}`
       : `Get ${pet} to level ${this.level}`;

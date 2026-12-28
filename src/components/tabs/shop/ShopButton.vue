@@ -142,7 +142,7 @@ export default {
 .o-shop-button-button {
   display: flex;
   align-items: center;
-  font-family: Typewriter;
+  font-family: Typewriter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   background: turquoise;
   border: none;
   border-radius: var(--var-border-radius, 0.5rem);

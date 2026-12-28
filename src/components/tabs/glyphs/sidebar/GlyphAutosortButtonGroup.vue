@@ -23,7 +23,7 @@ export default {
       // These are the keys for AUTO_SORT_MODE, with SCORE only added conditionally if unlocked
       const availableSortModes = ["NONE", "LEVEL", "POWER", "EFFECT"];
       if (this.showScoreFilter) availableSortModes.push("SCORE");
-      return availableSortModes;
+      return availableSortModes.map(mode => localizedName(mode));
     },
     questionMarkTooltip() {
       return `The automatic settings below will apply after every Reality`;

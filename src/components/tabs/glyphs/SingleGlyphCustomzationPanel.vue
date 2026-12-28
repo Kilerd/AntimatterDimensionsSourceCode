@@ -35,6 +35,9 @@ export default {
       if (changes.length === 0) return "None";
       return changes.join("/");
     },
+    typeName() {
+      return localizedName(this.glyph.type.capitalize());
+    },
     specialCosmetic() {
       if (this.glyph.cosmetic) return this.glyph.cosmetic.capitalize();
       const changes = [];
@@ -97,7 +100,7 @@ export default {
       </div>
       <div class="c-glyph-info-section c-cosmetic-text">
         <u>Cosmetic Attributes</u>
-        Type: {{ glyph.type.capitalize() }}
+        Type: {{ typeName }}
         <br>
         All: {{ typeCosmetic }}
         <br>

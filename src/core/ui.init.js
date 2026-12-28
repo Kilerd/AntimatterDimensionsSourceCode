@@ -45,6 +45,7 @@ export const state = {
     tab: "dimensions",
     subtab: "antimatter",
     newUI: false,
+    isMobile: window.matchMedia("(max-width: 1023px)").matches,
     news: false,
     initialized: false,
     tutorialState: 0,

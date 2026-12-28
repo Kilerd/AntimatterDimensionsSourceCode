@@ -1,0 +1,181 @@
+{
+  "src/components/ui-modes/mobile/MobileNavigation.vue": {
+    "More": "更多"
+  },
+  "src/components/ui-modes/mobile/MobileTopBar.vue": {
+    "How to Play": "游戏指南",
+    "Information": "信息"
+  },
+  "src/components/ui-modes/mobile/MobileQuickActions.vue": {
+    "Until 10": "买 10",
+    "Buy 1": "买 1",
+    "Continuum": "连续统",
+    "Tickspeed": "计数频率",
+    "Boost": "维度提升",
+    "Galaxy": "星系",
+    "Crunch": "大坍缩",
+    "Max All": "全部最大"
+  },
+  "src/core/timespan.js": {
+    "year": "年",
+    "day": "天",
+    "hour": "小时",
+    "minute": "分",
+    "second": "秒",
+    "{0} {1}s": "{0} {1}"
+  },
+  "src/core/dimensions/dimension.js": {
+    "1st": "1",
+    "2nd": "2",
+    "3rd": "3",
+    "4th": "4",
+    "5th": "5",
+    "6th": "6",
+    "7th": "7",
+    "8th": "8"
+  },
+  "src/core/secret-formula/celestials/singularity-milestones.js": {
+    "1st": "第一",
+    "2nd": "第二",
+    "3rd": "第三",
+    "4th": "第四"
+  },
+  "src/core/autobuyers/big-crunch-autobuyer.js": {
+    "Infinity": "无限"
+  },
+  "src/core/autobuyers/tickspeed-autobuyer.js": {
+    "Tickspeed": "计数频率"
+  },
+  "src/core/autobuyers/sacrifice-autobuyer.js": {
+    "Dimensional Sacrifice": "维度牺牲"
+  },
+  "src/core/secret-formula/eternity/eternity-milestones.js": {
+    "real-time": "（现实时间）"
+  },
+  "src/components/tabs/past-prestige-runs/PastPrestigeRunsTab.vue": {
+    "Realities": "现实次数",
+    "Eternities": "永恒次数",
+    "Infinities": "无限次数"
+  },
+  "src/components/modals/LoadGameEntry.vue": {
+    "(selected)": "（当前）"
+  },
+  "src/components/modals/cloud/SaveInfoEntry.vue": {
+    "remnants": "残余",
+    "realities": "现实次数",
+    "eternities": "永恒次数",
+    "infinities": "无限次数"
+  },
+  "src/components/modals/prestige/EnterCelestialsRaPet.vue": {
+    "gain": "获得",
+    "gains": "获得",
+    "have": "拥有",
+    "has": "拥有"
+  },
+  "src/components/tabs/celestial-ra/RaPet.vue": {
+    "have": "拥有",
+    "has": "拥有",
+    "Nameless": "无名氏"
+  },
+  "src/components/modals/prestige/ExitChallengeModal.vue": {
+    "restart": "重新开始",
+    "exit": "退出"
+  },
+  "src/components/modals/prestige/RealityModal.vue": {
+    "higher": "更高",
+    "lower": "更低",
+    "deleted": "删除"
+  },
+  "src/components/modals/prestige/ArmageddonModal.vue": {
+    "armageddon": "末日"
+  },
+  "src/components/tabs/autobuyers/AutobuyerToggles.vue": {
+    "singles": "单个",
+    "max": "最大"
+  },
+  "src/components/tabs/black-hole/BlackHoleChargingSliders.vue": {
+    "active": "激活",
+    "inactive": "未激活"
+  },
+  "src/components/tabs/celestial-enslaved/EnslavedTab.vue": {
+    "decreased": "降低",
+    "disabled": "禁用"
+  },
+  "src/components/tabs/celestial-laitela/LaitelaTab.vue": {
+    "(capped)": "（已达上限）"
+  },
+  "src/components/tabs/celestial-laitela/SingularityPane.vue": {
+    "(auto-)": "（自动）"
+  },
+  "src/components/tabs/celestial-v/VTab.vue": {
+    "reduced": "减少",
+    "divided": "除以"
+  },
+  "src/components/tabs/perks/PerkPointLabel.vue": {
+    "(fixed)": "（固定）"
+  },
+  "src/components/tabs/replicanti/ReplicantiGalaxyButton.vue": {
+    "(disabled)": "（已禁用）"
+  },
+  "src/components/tabs/infinity-dimensions/ClassicInfinityDimensionsTab.vue": {
+    "translated": ""
+  },
+  "src/components/tabs/infinity-dimensions/ModernInfinityDimensionsTab.vue": {
+    "translated": ""
+  },
+  "src/core/black-hole.js": {
+    "inverted": "反转",
+    "paused": "暂停",
+    "unpaused": "恢复",
+    "automatically": "自动"
+  },
+  "src/core/hotkeys.js": {
+    "singles": "单个",
+    "max": "最大",
+    "on": "开",
+    "off": "关",
+    "resumed": "已恢复",
+    "paused": "已暂停",
+    "active": "激活",
+    "inactive": "未激活"
+  },
+  "src/components/modals/options/HotkeysModal.vue": {
+    "or": "或"
+  },
+  "src/core/secret-formula/h2p.js": {
+    "Advanced Glyph Mechanics": "进阶符文机制"
+  },
+  "src/components/tabs/antimatter-dimensions/ClassicAntimatterGalaxyRow.vue": {
+    "distant": "遥远",
+    "remote": "偏远",
+    "quadratic": "二次",
+    "exponential": "指数"
+  },
+  "src/components/tabs/antimatter-dimensions/ModernAntimatterGalaxyRow.vue": {
+    "distant": "遥远",
+    "remote": "偏远",
+    "quadratic": "二次",
+    "exponential": "指数"
+  },
+  "src/components/modals/AwayProgressEntry.vue": {
+    "exponent": "指数"
+  },
+  "src/components/modals/ModifySeedModal.vue": {
+    "particular": "特定"
+  },
+  "src/components/modals/glyph-management/PurgeAllUnprotectedGlyphsModal.vue": {
+    "delete": "删除"
+  },
+  "src/core/glyphs/glyph-core.js": {
+    "it": "它",
+    "them": "它们"
+  },
+  "src/core/themes.js": {
+    "You have unlocked the {0} theme!": "你解锁了 {0} 主题！",
+    "This secret theme has animations. If they are giving you performance issues,\nyou can turn them off in the Options/Visual tab to reduce lag.": "这个隐藏主题带有动画。如果影响性能，可以在“选项 / 显示”里关闭动画来减少卡顿。"
+  },
+  "src/components/ui-modes/modern/ModernUi.vue": {
+    "Hide Black Holes ▲": "收起黑洞 ▲",
+    "Black Holes ▼": "黑洞 ▼"
+  }
+}

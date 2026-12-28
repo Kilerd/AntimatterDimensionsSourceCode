@@ -60,6 +60,7 @@ export default {
     this.updateSelected();
   },
   methods: {
+    localizedName,
     update() {
       if (this.isSingleGlyph) {
         const glyph = Glyphs.findById(this.glyphId);
@@ -213,7 +214,7 @@ export default {
       v-else
       class="c-no-options"
     >
-      You have no custom options for changing Glyph {{ attrString }}s.
+      You have no custom options for changing Glyph {{ localizedName(attrString) }}s.
     </div>
   </div>
 </template>

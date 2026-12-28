@@ -19,6 +19,7 @@ export default {
     }
   },
   methods: {
+    localizedName,
     update() {
       this.isBlock = player.reality.automator.type === AUTOMATOR_TYPE.BLOCK;
       this.blockTemplates = AutomatorData.blockTemplates;
@@ -66,7 +67,7 @@ export default {
       class="o-primary-btn c-automator-docs-template--button l-automator__button"
       @click="showModal(template)"
     >
-      Template: {{ template.name }}
+      Template: {{ localizedName(template.name) }}
     </button>
     Since you are currently in the {{ isBlock ? "Block" : "Text" }} editor, this panel will {{ pasteText }}.
     <br>

@@ -1,0 +1,470 @@
+/*
+  Small screen layout: page frame, header, dimension rows, common controls and modals.
+  Layouts of individual tabs are in mobile-tabs.css. Everything is scoped to html.is-mobile (see src/core/mobile.js),
+  so wide screens are not affected.
+*/
+
+html.is-mobile {
+  --mobile-top-bar: 50px;
+  --mobile-bottom-bar: 99px;
+  --sidebar-width: 0rem;
+  /* Most sizes in the game are in rem; this scales them for phones */
+  font-size: clamp(9px, 2.82vw, 12px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html.is-mobile.has-quick-actions {
+  --mobile-bottom-bar: 157px;
+}
+
+html.is-mobile body {
+  position: fixed;
+  overscroll-behavior: none;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* #region frame */
+
+html.is-mobile .c-game-ui {
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
+  padding-top: calc(var(--mobile-top-bar) + env(safe-area-inset-top));
+  padding-bottom: calc(var(--mobile-bottom-bar) + env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* #ui exists twice: the mount point and the game itself */
+html.is-mobile .ui-wrapper {
+  width: 100%;
+}
+
+html.is-mobile .game-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0 !important;
+  margin-left: 0;
+}
+
+html.is-mobile .tab-container {
+  max-width: 100%;
+}
+
+html.is-mobile .c-game-tab {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-right: 8px;
+  padding-left: 8px;
+}
+
+html.is-mobile ::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+html.is-mobile .c-news-ticker {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+html.is-mobile .l-notification-container {
+  top: calc(var(--mobile-top-bar) + env(safe-area-inset-top));
+  right: 0;
+  left: 0;
+  align-items: center;
+  margin-right: 0;
+  pointer-events: none;
+}
+
+html.is-mobile .o-notification {
+  max-width: 90vw;
+  pointer-events: auto;
+}
+
+/* #endregion frame */
+
+/* #region header */
+
+html.is-mobile .c-prestige-info-blocks {
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: 1fr 1fr;
+  height: auto;
+  gap: 6px;
+  padding: 6px 8px 0;
+}
+
+html.is-mobile .c-prestige-info-blocks > * {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  position: static;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+html.is-mobile .c-prestige-info-blocks > .l-game-header__center {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+/* Only one of the two prestige layers is unlocked */
+html.is-mobile .c-prestige-info-blocks > .l-game-header__infinity:only-of-type,
+html.is-mobile .l-game-header__center + .l-game-header__infinity:nth-child(2) {
+  grid-column: 1 / -1;
+}
+
+/* Shown in the top bar instead */
+html.is-mobile .l-game-header__center > span:first-child {
+  display: none;
+}
+
+html.is-mobile .o-prestige-button {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 52px;
+  touch-action: manipulation;
+}
+
+html.is-mobile .information-header {
+  margin-top: 4px;
+  margin-bottom: 4px;
+  padding: 0 8px 4px;
+}
+
+html.is-mobile .btn-big-crunch {
+  max-width: 94vw;
+  font-size: 3rem;
+}
+
+html.is-mobile .btn-big-crunch--small {
+  position: static;
+  font-size: 2.2rem;
+  transform: none;
+  margin: 8px auto 0;
+  padding: 1rem 2rem;
+}
+
+/* #endregion header */
+
+/* #region dimension rows */
+
+html.is-mobile .modes-container {
+  box-sizing: border-box;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 0;
+}
+
+/* Buying mode and Max All are part of the quick actions */
+html.is-mobile.has-quick-actions .l-antimatter-dim-tab .modes-container > .l-button-container {
+  display: none;
+}
+
+html.is-mobile .modes-container .o-primary-btn--sacrifice {
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  margin: 4px 0;
+}
+
+html.is-mobile .tickspeed-buttons {
+  display: flex;
+  width: 100%;
+  gap: 6px;
+}
+
+html.is-mobile .l-tickspeed-container--hidden {
+  display: none;
+}
+
+html.is-mobile .tickspeed-btn,
+html.is-mobile .tickspeed-max-btn {
+  flex: 1 1 auto;
+  width: auto;
+  height: 44px;
+  margin: 0;
+}
+
+html.is-mobile .tickspeed-btn {
+  flex-grow: 3;
+}
+
+html.is-mobile .l-dimensions-container {
+  box-sizing: border-box;
+  padding: 4px 0;
+}
+
+html.is-mobile .l-dimension-single-row {
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 15.5rem);
+  height: auto;
+  align-items: center;
+  background-color: rgba(128, 128, 128, 10%);
+  border-radius: 8px;
+  gap: 6px;
+  margin: 0 0 5px;
+  padding: 5px 6px 5px 10px;
+}
+
+html.is-mobile .l-dimension-row-antimatter-dim:nth-child(even) {
+  background-color: var(--color-antimatter--bg);
+}
+
+html.is-mobile .l-dimension-row-infinity-dim:nth-child(even) {
+  background-color: var(--color-infinity--bg);
+}
+
+html.is-mobile .l-dimension-row-time-dim:nth-child(even) {
+  background-color: var(--color-eternity--bg);
+}
+
+html.is-mobile .l-dimension-text-container {
+  flex-direction: column;
+  grid-column: 1;
+  height: auto;
+  min-width: 0;
+}
+
+html.is-mobile .l-dimension-text-container .l-narrow-box {
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  align-items: baseline;
+}
+
+html.is-mobile .l-dimension-text-container .c-dim-row__large {
+  font-size: 1.35rem;
+  line-height: 1.35;
+  margin-right: 0.6rem;
+}
+
+html.is-mobile .l-dimension-text-container .c-dim-row__small {
+  font-size: 1.1rem;
+  margin-right: 0;
+}
+
+html.is-mobile .l-dim-row-multi-button-container {
+  display: flex;
+  grid-column: 2;
+  min-width: 0;
+  gap: 4px;
+}
+
+html.is-mobile .o-primary-btn--new,
+html.is-mobile .o-primary-btn--buy-id,
+html.is-mobile .o-primary-btn--buy-td {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  font-size: 1.2rem;
+  margin: 0;
+  padding: 2px;
+  touch-action: manipulation;
+}
+
+html.is-mobile .o-primary-btn--id-auto,
+html.is-mobile .o-primary-btn--buy-td-auto {
+  flex: 0 1 6.4rem;
+  width: 6.4rem;
+  min-width: 0;
+  height: 48px;
+  font-size: 1rem;
+  padding: 2px;
+}
+
+html.is-mobile .c-modern-dim-purchase-count-tooltip {
+  display: none;
+}
+
+html.is-mobile .resets-container {
+  height: auto;
+  align-items: stretch;
+  gap: 8px;
+}
+
+html.is-mobile .reset-container {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  width: auto;
+  height: auto;
+  justify-content: flex-start;
+  background-color: rgba(128, 128, 128, 10%);
+  border-radius: 8px;
+  gap: 4px;
+  padding: 8px 6px;
+}
+
+html.is-mobile .reset-container .o-primary-btn {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 60px;
+  font-size: 1.1rem;
+  margin: auto 0 0;
+  padding: 6px;
+}
+
+html.is-mobile .c-progress-bar {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 10px 0;
+}
+
+/* #endregion dimension rows */
+
+/* #region controls */
+
+html.is-mobile button,
+html.is-mobile .o-primary-btn {
+  touch-action: manipulation;
+}
+
+html.is-mobile .c-game-tab .o-primary-btn {
+  min-height: 44px;
+}
+
+/* Smaller text makes iOS zoom in when the field gets focus */
+html.is-mobile input:not([type="checkbox"], [type="range"], [type="radio"]),
+html.is-mobile textarea,
+html.is-mobile select {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 36px;
+  font-size: 16px;
+}
+
+/* #endregion controls */
+
+/* #region modals */
+
+html.is-mobile .c-modal {
+  overflow: auto;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: min(86vw, 340px);
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+  padding: 12px;
+}
+
+html.is-mobile .c-modal__inner,
+html.is-mobile .c-modal > * {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+html.is-mobile .c-modal__title {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 44px;
+}
+
+html.is-mobile .c-modal__close-btn,
+html.is-mobile .o-primary-btn--modal-close {
+  width: 44px;
+  height: 44px;
+  z-index: 2;
+}
+
+html.is-mobile .c-modal .o-primary-btn {
+  min-height: 44px;
+}
+
+html.is-mobile .c-modal input[type="text"],
+html.is-mobile .c-modal textarea {
+  width: 100%;
+}
+
+/* #endregion modals */
+
+/* Several achievements at once would otherwise cover the whole screen */
+html.is-mobile .l-notification-container {
+  overflow: hidden;
+  max-height: 112px;
+}
+
+html.is-mobile #loading {
+  background-size: contain;
+}
+
+/* #region compact prestige header */
+
+/* All unlocked prestige layers share a single row; the amounts are already in the top bar */
+html.is-mobile .c-prestige-info-blocks {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+html.is-mobile .c-prestige-info-blocks > .c-prestige-button-container {
+  flex: 1 1 0;
+  justify-content: stretch;
+}
+
+html.is-mobile .c-prestige-info-blocks > .l-game-header__center {
+  flex: 1 1 100%;
+  order: -1;
+}
+
+html.is-mobile .c-prestige-info-blocks > .l-mobile-has-reality {
+  flex: 1 1 0;
+  order: 0;
+}
+
+html.is-mobile .l-mobile-compact-header > .l-game-header__center:not(.l-mobile-has-reality) {
+  display: none;
+}
+
+html.is-mobile .c-prestige-info-blocks .c-infinity-points,
+html.is-mobile .c-prestige-info-blocks .c-eternity-points,
+html.is-mobile .c-prestige-info-blocks .c-reality-currency,
+html.is-mobile .c-prestige-info-blocks .c-reality-container > :first-child:not(button) {
+  display: none;
+}
+
+html.is-mobile .c-prestige-info-blocks .c-reality-container {
+  width: 100%;
+  height: 100%;
+}
+
+html.is-mobile .c-prestige-info-blocks .o-prestige-button,
+html.is-mobile .c-prestige-info-blocks .c-reality-container > *,
+html.is-mobile .c-prestige-info-blocks .c-reality-container button {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 48px;
+  font-size: 1rem;
+  line-height: 1.25;
+  margin: 0;
+  padding: 3px 4px;
+}
+
+html.is-mobile .c-mobile-details-toggle {
+  min-height: 32px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: var(--color-text);
+  background: rgba(128, 128, 128, 18%);
+  border: 1px solid rgba(128, 128, 128, 40%);
+  border-radius: 8px;
+  margin: 2px 6px;
+  padding: 0 12px;
+}
+
+html.is-mobile .c-mobile-nav__symbol,
+html.is-mobile .c-mobile-nav__symbol > * {
+  display: inline-block;
+}
+
+/* #endregion */

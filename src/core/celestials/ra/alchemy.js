@@ -11,7 +11,7 @@ class AlchemyResourceState extends GameMechanicState {
   }
 
   get name() {
-    return this.config.name;
+    return localizedName(this.config.name);
   }
 
   get symbol() {
@@ -67,7 +67,7 @@ class AlchemyResourceState extends GameMechanicState {
   }
 
   get lockText() {
-    return `${this.unlockedWith.name} Level ${formatInt(this.unlockedAt)}`;
+    return `${localizedName(this.unlockedWith.name)} Level ${formatInt(this.unlockedAt)}`;
   }
 
   get isCustomEffect() {

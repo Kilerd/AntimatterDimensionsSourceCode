@@ -103,12 +103,12 @@ export default {
       center: false,
       fit: false,
       zoomScaleSensitivity: 0.3,
-      minZoom: 0.64,
+      minZoom: ui.view.isMobile ? 0.4 : 0.64,
       maxZoom: 1.5,
       beforePan: panLimiter,
     });
     if (CelestialNavigationViewportCache.pan) this.panZoom.pan(CelestialNavigationViewportCache.pan);
-    if (CelestialNavigationViewportCache.zoom) this.panZoom.zoom(CelestialNavigationViewportCache.zoom);
+    this.panZoom.zoom(CelestialNavigationViewportCache.zoom ?? (ui.view.isMobile ? 0.5 : 0.75));
   },
   beforeDestroy() {
     if (this.panZoom) {
@@ -143,7 +143,7 @@ export function cubicBezierArrayToPath(a, initialCommand = "M") {
 }
 const CelestialNavigationViewportCache = {
   pan: { x: 125, y: 125 },
-  zoom: 0.75,
+  zoom: undefined,
 };
 </script>
 

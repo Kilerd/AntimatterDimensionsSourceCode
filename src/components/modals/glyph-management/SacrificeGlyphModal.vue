@@ -24,7 +24,7 @@ export default {
       return Glyphs.findByInventoryIndex(this.idx);
     },
     message() {
-      return `Do you really want to sacrifice this Glyph? Your total power of sacrificed ${this.glyph.type}
+      return `Do you really want to sacrifice this Glyph? Your total power of sacrificed ${localizedName(this.glyph.type)}
       Glyphs will increase from ${format(this.currentGlyphSacrifice, 2, 2)} to
       ${format(this.currentGlyphSacrifice + this.gain, 2, 2)}.`;
     }

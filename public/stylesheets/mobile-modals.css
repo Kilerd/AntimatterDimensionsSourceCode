@@ -1,0 +1,246 @@
+/* Small screen layouts: modals */
+
+/* Modals have fixed widths all over the place; on small screens the frame decides */
+html.is-mobile .c-modal .c-modal-message,
+html.is-mobile .c-modal .c-modal-message__text,
+html.is-mobile .c-modal .c-modal-away-progress,
+html.is-mobile .c-modal .c-modal-away-progress__header,
+html.is-mobile .c-modal .c-modal-import-tree,
+html.is-mobile .c-modal .c-modal-options,
+html.is-mobile .c-modal .c-modal-options__large,
+html.is-mobile .c-modal .c-modal--short,
+html.is-mobile .c-modal .c-credits-modal,
+html.is-mobile .c-modal .c-reality-glyph-creation,
+html.is-mobile .c-modal .c-modal__inner,
+html.is-mobile .c-modal .l-hide-modal-subtab-container,
+html.is-mobile .c-modal .l-wrapper,
+html.is-mobile .c-modal .l-modal-buttons {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+html.is-mobile .c-modal * {
+  max-width: 100%;
+}
+
+html.is-mobile .c-modal .c-modal--short {
+  overflow: visible;
+  max-height: none;
+}
+
+html.is-mobile .c-modal .c-modal-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+html.is-mobile .c-modal .l-modal-buttons {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+html.is-mobile .c-modal .l-modal-buttons .o-primary-btn {
+  flex: 1 1 120px;
+  margin: 8px 0 0;
+}
+
+html.is-mobile .c-modal .c-modal-input,
+html.is-mobile .c-modal .c-modal-import__input,
+html.is-mobile .c-modal .c-modal-import-tree__input {
+  width: 100%;
+  min-height: 48px;
+  margin: 8px 0;
+}
+
+html.is-mobile .c-modal .l-modal-split-preferences {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+html.is-mobile .c-modal .c-modal-options__button-container,
+html.is-mobile .c-modal .l-modal-options {
+  flex-wrap: wrap;
+}
+
+/* #region how to play, information, credits */
+
+html.is-mobile .l-h2p-modal {
+  width: calc(100vw - 46px);
+  height: calc(100vh - 160px);
+  height: calc(100dvh - 160px);
+  margin: 0;
+}
+
+html.is-mobile .l-h2p-header {
+  flex: 0 0 auto;
+}
+
+html.is-mobile .c-h2p-title {
+  font-size: 2rem;
+}
+
+html.is-mobile .l-h2p-container {
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  margin: 8px 0 0;
+}
+
+html.is-mobile .l-h2p-search-tab {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+html.is-mobile .l-h2p-tab-list {
+  display: flex;
+  overflow: auto hidden;
+  flex: 0 0 auto;
+  flex-direction: row;
+  height: auto;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+html.is-mobile .o-h2p-tab-button {
+  display: flex;
+  flex: 0 0 auto;
+  width: auto;
+  max-width: none;
+  min-height: 40px;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 8px;
+  margin: 0;
+  padding: 0 10px;
+}
+
+html.is-mobile .l-h2p-info {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+html.is-mobile .l-h2p-body {
+  overflow: hidden auto;
+  height: auto;
+  font-size: 1.35rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+html.is-mobile .l-information-modal {
+  width: calc(100vw - 46px);
+  margin: 0;
+}
+
+html.is-mobile .c-info-body {
+  font-size: 1.4rem;
+}
+
+html.is-mobile .l-socials {
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 4.2rem;
+  gap: 14px 22px;
+}
+
+html.is-mobile .c-credits-modal {
+  overflow-wrap: anywhere;
+}
+
+/* #endregion */
+
+/* #region option grids */
+
+html.is-mobile .c-modal .l-hide-modal-tab-container {
+  margin: 6px 0;
+}
+
+html.is-mobile .c-modal .c-modal-store-buttons,
+html.is-mobile .c-modal .c-modal-store-btn-container {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+html.is-mobile .c-modal .c-singularity-milestones-modal,
+html.is-mobile .c-modal .c-singularity-milestone-sort-container {
+  flex-wrap: wrap;
+}
+
+/* #endregion */
+
+html.is-mobile .c-modal .c-autobuyer-box-row__modal {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  height: auto;
+  gap: 6px;
+}
+
+/* Celestial quotes */
+html.is-mobile .l-celestial-quote-modal,
+html.is-mobile .c-celestial-quote-modal {
+  max-width: 94vw;
+}
+
+html.is-mobile .c-modal__confirmation-toggle {
+  position: relative;
+  min-height: 40px;
+}
+
+html.is-mobile .c-modal__confirmation-toggle__tooltip {
+  display: none;
+}
+
+html.is-mobile .c-modal .c-file-import {
+  width: 100%;
+  min-width: 0;
+  font-size: 0;
+}
+
+html.is-mobile .c-modal .c-modal-store-buttons {
+  position: static;
+}
+
+html.is-mobile .c-modal .o-btn-file-ops {
+  overflow: hidden;
+  position: relative;
+}
+
+html.is-mobile .c-modal .l-singularity-milestone-sort-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: auto;
+  gap: 6px;
+}
+
+html.is-mobile .c-modal .c-singularity-milestone-modal-sort-button {
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  margin: 0;
+}
+
+html.is-mobile .c-modal .l-modal-store-content {
+  flex-direction: column;
+}
+
+html.is-mobile .c-modal .c-modal-store-buttons {
+  width: 100%;
+  margin: 0;
+}
+
+/* Long lists of toggles fit into two columns */
+html.is-mobile .c-modal .c-modal-options__button-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+html.is-mobile .c-modal .c-modal-options__button-container .o-primary-btn {
+  width: 100%;
+  margin: 0;
+}

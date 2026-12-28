@@ -9,6 +9,13 @@ export default {
   components: {
     PerkPointLabel
   },
+  data() {
+    return {
+      // Only used on small screens, where tapping a perk shows its description first instead of buying it right away
+      selectedPerk: null,
+      canBuySelected: false,
+    };
+  },
   computed: {
     showHintText() {
       return ui.view.shiftDown || player.options.showHintText.perks;
@@ -24,6 +31,10 @@ export default {
     EventHub.ui.on(GAME_EVENT.PERK_BOUGHT, () => PerkNetwork.updatePerkColor());
   },
   mounted() {
+    PerkNetwork.onSelect = perk => {
+      this.selectedPerk = perk;
+      this.update();
+    };
     PerkNetwork.initialStabilization = false;
     PerkNetwork.currentLayout = PerkLayouts[player.options.perkLayout];
     PerkNetwork.initializeIfNeeded();
@@ -33,6 +44,20 @@ export default {
     PerkNetwork.updatePerkSize();
     this.$refs.tab.appendChild(PerkNetwork.container);
     PerkNetwork.moveToDefaultLayoutPositions(player.options.perkLayout);
+  },
+  beforeDestroy() {
+    PerkNetwork.onSelect = undefined;
+  },
+  methods: {
+    update() {
+      this.canBuySelected = Boolean(this.selectedPerk?.canBeBought);
+    },
+    buySelected() {
+      this.selectedPerk.purchase();
+      PerkNetwork.updatePerkColor();
+      PerkNetwork.updatePerkSize();
+      this.update();
+    }
   }
 };
 
@@ -151,6 +176,10 @@ export const PerkNetwork = {
     this.network.on("click", params => {
       const id = params.nodes[0];
       if (!isFinite(id)) return;
+      if (ui.view.isMobile && this.onSelect) {
+        this.onSelect(Perks.find(id));
+        return;
+      }
       Perks.find(id).purchase();
       this.updatePerkColor();
       this.updatePerkSize();
@@ -404,6 +433,23 @@ export const PerkNetwork = {
     class="c-perk-tab"
   >
     <PerkPointLabel />
+    <div
+      v-if="selectedPerk"
+      class="c-perk-info"
+    >
+      <span>
+        <b>{{ selectedPerk.config.label }}</b>
+        <br>
+        {{ selectedPerk.config.description }}
+      </span>
+      <button
+        class="o-primary-btn"
+        :class="{ 'o-primary-btn--disabled': !canBuySelected }"
+        @click="buySelected"
+      >
+        <i :class="selectedPerk.isBought ? 'fas fa-check' : 'fas fa-shopping-cart'" />
+      </button>
+    </div>
   </div>
 </template>
 

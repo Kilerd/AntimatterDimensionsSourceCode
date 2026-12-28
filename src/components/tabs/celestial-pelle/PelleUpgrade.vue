@@ -171,7 +171,7 @@ export default {
   position: relative;
   justify-content: center;
   align-items: center;
-  font-family: Typewriter;
+  font-family: Typewriter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   font-size: 0.95rem;
   font-weight: bold;
   color: var(--color-text);

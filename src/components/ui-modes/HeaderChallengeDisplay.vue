@@ -44,6 +44,7 @@ export default {
         },
         {
           name: token => `Eternity Challenge ${token}`,
+          isEternityChallenge: true,
           isActive: token => token > 0,
           activityToken: () => player.challenge.eternity.current
         },
@@ -65,7 +66,7 @@ export default {
         const token = this.activityTokens[i];
         const part = this.parts[i];
         if (!part.isActive(token)) continue;
-        if (part.name(token).includes("Eternity Challenge")) {
+        if (part.isEternityChallenge) {
           const currEC = player.challenge.eternity.current;
           const nextCompletion = EternityChallenge(currEC).completions + 1;
           let completionText = "";
@@ -87,7 +88,7 @@ export default {
       return this.infinityUnlocked || this.activeChallengeNames.length > 0;
     },
     isInFailableEC() {
-      return this.activeChallengeNames.some(str => str.match(/Eternity Challenge (4|12)/gu));
+      return this.activeChallengeNames.some(str => str.match(/(Eternity Challenge|永恒挑战) (4|12)/gu));
     },
     challengeDisplay() {
       if (this.inPelle && this.activeChallengeNames.length > 0) {

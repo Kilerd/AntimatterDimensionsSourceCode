@@ -50,6 +50,7 @@ export default {
     },
   },
   methods: {
+    localizedName,
     update() {
       this.enabled = player.reality.glyphs.cosmetics.active;
       this.defaultKeySwap = true;
@@ -143,7 +144,7 @@ export default {
           @click="selectedIndex = index"
         >
           <GlyphComponent
-            v-tooltip="type.capitalize()"
+            v-tooltip="localizedName(type.capitalize())"
             v-bind="glyphIconProps"
             :glyph="fakeGlyph(type)"
           />

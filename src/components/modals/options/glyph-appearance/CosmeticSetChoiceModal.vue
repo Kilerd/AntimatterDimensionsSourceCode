@@ -34,7 +34,7 @@ export default {
       // this modal will show END symbols/colors when opened at game completion
       if (this.symbols) contents.push(quantify("symbol", this.symbols.length, 0, 0, x => x));
       if (this.colors) contents.push(quantify("color scheme", this.colors.length, 0, 0, x => x));
-      return contents.join(" and ");
+      return makeEnumeration(contents);
     },
     symbols() {
       return this.currentSet.symbol;

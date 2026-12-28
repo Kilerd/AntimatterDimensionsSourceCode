@@ -5,7 +5,7 @@ export const Theme = function Theme(name, config) {
 
   this.isDark = function() {
     return (this.isDefault() || name === "S12")
-      ? player.options.newUI
+      ? MobileLayout.usesModernUI
       : config.isDark;
   };
 
@@ -26,7 +26,7 @@ export const Theme = function Theme(name, config) {
   };
 
   this.displayName = function() {
-    if (!this.isSecret || !this.isAvailable()) return name;
+    if (!this.isSecret || !this.isAvailable()) return localizedName(name);
     // Secret themes are stored as "S9Whatever", so we need to strip the SN part
     return player.secretUnlocks.themes.find(theme => theme.match(/^S[0-9]*/u)[0] === name).replace(/^S[0-9]*/u, "");
   };
@@ -44,7 +44,7 @@ export const Theme = function Theme(name, config) {
     } else {
       document.getElementById("background-animations").style.display = "none";
     }
-    if (player.options.newUI) {
+    if (MobileLayout.usesModernUI) {
       player.options.themeModern = name;
     } else {
       player.options.themeClassic = name;
@@ -60,7 +60,7 @@ export const Theme = function Theme(name, config) {
 };
 
 Theme.currentName = function() {
-  return player.options.newUI
+  return MobileLayout.usesModernUI
     ? player.options.themeModern
     : player.options.themeClassic;
 };

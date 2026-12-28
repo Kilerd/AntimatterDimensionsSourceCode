@@ -19,7 +19,7 @@ export default {
       return this.unlock.pet.id;
     },
     petName() {
-      return this.unlock.pet.name;
+      return localizedName(this.unlock.pet.name);
     },
     icon() {
       return this.unlock.displayIcon;

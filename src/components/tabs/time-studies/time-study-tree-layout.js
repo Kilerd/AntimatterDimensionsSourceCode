@@ -31,18 +31,19 @@ class TimeStudyRowLayout {
 }
 
 export class TimeStudyTreeLayout {
-  constructor(type, scaling = 1) {
-    this.spacing = 4 * scaling;
+  constructor(type, scaling = 1, isCompact = false) {
+    this.spacing = (isCompact ? 2.6 : 4) * scaling;
 
     const normalRowLayout = new TimeStudyRowLayout({
-      itemWidth: 18 * scaling,
-      itemHeight: 10 * scaling,
-      spacing: 3 * scaling
+      // The compact layout lets rows of three studies fit the width of a phone; sizes match the ones in mobile-tabs.css
+      itemWidth: (isCompact ? 10.9 : 18) * scaling,
+      itemHeight: (isCompact ? 11 : 10) * scaling,
+      spacing: (isCompact ? 0.8 : 3) * scaling
     });
 
     const wideRowLayout = new TimeStudyRowLayout({
-      itemWidth: 12 * scaling,
-      itemHeight: 10 * scaling,
+      itemWidth: (isCompact ? 10.2 : 12) * scaling,
+      itemHeight: (isCompact ? 11 : 10) * scaling,
       spacing: 0.6 * scaling
     });
     const normalRow = (...items) => new TimeStudyRow(normalRowLayout, items);
@@ -195,12 +196,12 @@ export class TimeStudyTreeLayout {
     return heightNoSpacing + rows.length * this.spacing;
   }
 
-  static create(type, scaling = 1) {
+  static create(type, scaling = 1, isCompact = false) {
     if (this._instances === undefined) {
       this._instances = [];
     }
-    const layout = new TimeStudyTreeLayout(type, scaling);
-    this._instances[`${type}__${scaling}`] = layout;
+    const layout = new TimeStudyTreeLayout(type, scaling, isCompact);
+    this._instances[`${type}__${scaling}__${isCompact}`] = layout;
     return layout;
   }
 }

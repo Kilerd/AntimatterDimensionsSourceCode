@@ -51,6 +51,9 @@ export default {
       TimeStudy.preferredPaths.dimension.path = this.dimensionPath;
       TimeStudy.preferredPaths.pace.path = this.pacePath;
     },
+    displayName(name) {
+      return localizedName(name);
+    },
     classList(name) {
       const pref = this.isPreferred(name);
       const types = {
@@ -88,7 +91,7 @@ export default {
           {{ isPreferred(name) }}
         </div>
         <div>
-          {{ name }}
+          {{ displayName(name) }}
         </div>
       </button>
     </div>
@@ -102,7 +105,7 @@ export default {
         @click="select(name)"
       >
         <div>
-          {{ name }}
+          {{ displayName(name) }}
         </div>
       </button>
     </div>

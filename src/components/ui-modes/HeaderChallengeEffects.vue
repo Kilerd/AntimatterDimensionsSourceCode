@@ -19,7 +19,7 @@ export default {
   },
   computed: {
     enslavedText() {
-      return `${Enslaved.displayName} are helping you look for cracks in their Reality -
+      return `${localizedName(Enslaved.displayName)} are helping you look for cracks in their Reality -
         they can give you some advice in ${this.enslavedTimer}`;
     }
   },

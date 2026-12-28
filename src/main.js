@@ -1,3 +1,5 @@
+import "./i18n";
+import "./i18n/names";
 import "drag-drop-touch";
 import "./shims";
 import "./merge-globals";

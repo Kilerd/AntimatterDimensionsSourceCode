@@ -99,7 +99,7 @@ export default {
             : "Will trigger ASAP";
         case AUTO_ETERNITY_MODE.X_HIGHEST:
         default:
-          return `Will trigger at ${format(this.nextValue, 2)} ${this.autobuyer.name === "Infinity" ? "IP" : "EP"}`;
+          return `Will trigger at ${format(this.nextValue, 2)} ${this.autobuyer === Autobuyer.bigCrunch ? "IP" : "EP"}`;
       }
     }
   },

@@ -148,6 +148,9 @@ const pluralDatabase = new Map([
 window.pluralize = function pluralize(word, amount, plural) {
   if (word === undefined || amount === undefined) throw "Arguments must be defined";
 
+  // Chinese has no plural forms
+  if (window.__ZH__ && /[^\u0000-\u024F]/u.test(word)) return word;
+  if (window.__ZH__) return localizedName(word);
   if (isSingular(amount)) return word;
   const existingPlural = plural ?? pluralDatabase.get(word);
   if (existingPlural !== undefined) return existingPlural;
@@ -210,6 +213,7 @@ window.quantifyInt = function quantifyInt(name, value) {
 window.makeEnumeration = function makeEnumeration(items) {
   if (items.length === 0) return "";
   if (items.length === 1) return items[0];
+  if (window.__ZH__) return `${items.slice(0, -1).join("、")}和${items[items.length - 1]}`;
   if (items.length === 2) return `${items[0]} and ${items[1]}`;
   const commaSeparated = items.slice(0, items.length - 1).join(", ");
   const last = items[items.length - 1];

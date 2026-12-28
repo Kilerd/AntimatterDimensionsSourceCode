@@ -64,6 +64,9 @@ export default {
       const unlock = this.pet.unlocks.find(unl => unl.level === this.level + 1);
       return unlock ?? false;
     },
+    petName() {
+      return localizedName(this.pet.name);
+    },
     showNextScalingUpgrade() {
       switch (this.pet.name) {
         case "Teresa":
@@ -130,7 +133,7 @@ export default {
       <span class="fas fa-arrow-up" />
       <div class="c-ra-pet-upgrade__tooltip">
         <div class="c-ra-pet-upgrade__tooltip__name">
-          Level {{ pet.name }} to {{ formatInt(level + 1) }}
+          Level {{ petName }} to {{ formatInt(level + 1) }}
         </div>
         <div class="c-ra-pet-upgrade__tooltip__description">
           {{ reward }}

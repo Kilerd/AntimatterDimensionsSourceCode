@@ -29,7 +29,7 @@ export default {
       return this.autobuyer.name;
     },
     isSacrifice() {
-      return this.name === "Dimensional Sacrifice";
+      return this.autobuyer === Autobuyer.sacrifice;
     }
   },
   methods: {

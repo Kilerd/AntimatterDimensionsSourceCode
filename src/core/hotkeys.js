@@ -408,7 +408,7 @@ function toggleBuySingles(buyer) {
     GameUI.notify.info("Continuum is enabled, you cannot alter this autobuyer");
   } else if (buyer.isUnlocked && buyer.toggleMode !== null) {
     buyer.toggleMode();
-    const bulkName = (buyer.name === "Tickspeed" || buyer.hasUnlimitedBulk) ? "max" : "10";
+    const bulkName = (buyer === Autobuyer.tickspeed || buyer.hasUnlimitedBulk) ? "max" : "10";
     GameUI.notify.info(`${buyer.name} Autobuyer set to buy ${(buyer.mode === 1) ? "singles" : bulkName}`);
   }
   return false;

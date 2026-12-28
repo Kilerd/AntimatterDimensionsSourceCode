@@ -1,0 +1,1293 @@
+/* Small screen layouts: progression, automation, options and statistics tabs */
+
+/* #region shared */
+
+html.is-mobile .c-subtab-option-container {
+  padding: 0 0 8px;
+
+  gap: 6px;
+}
+
+html.is-mobile .o-primary-btn--subtab-option {
+  height: auto;
+  min-height: 44px;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  margin: 0;
+  padding: 4px 12px;
+}
+
+html.is-mobile .l-spoon-btn-group {
+  min-width: 0;
+
+  gap: 4px;
+}
+
+html.is-mobile .l--spoon-btn-group__little-spoon {
+  height: auto;
+  min-height: 44px;
+  margin-top: 0;
+}
+
+/* #endregion shared */
+
+/* #region Dimensions */
+
+html.is-mobile .c-infinity-dim-description__accent,
+html.is-mobile .c-time-dim-description__accent {
+  font-size: 2rem;
+}
+
+html.is-mobile .l-infinity-dim-tab p,
+html.is-mobile .l-time-dim-tab p {
+  line-height: 1.5;
+  margin: 2px 0;
+}
+
+html.is-mobile .l-infinity-dim-tab__enslaved-reward-container {
+  width: 100%;
+  margin: 6px 0;
+}
+
+html.is-mobile .c-infinity-dim-tab__tesseract-button {
+  width: 100%;
+  margin: 0;
+  padding: 6px;
+}
+
+/* #endregion Dimensions */
+
+/* #region Autobuyers */
+
+html.is-mobile .l-autobuyers-tab,
+html.is-mobile .l-autobuyer-singlet-group {
+  width: 100%;
+}
+
+html.is-mobile .l-autobuyers-tab > b {
+  font-size: 1.1rem;
+  font-weight: normal;
+  margin-bottom: 4px;
+}
+
+html.is-mobile .c-autobuyer-box-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  min-height: 54px;
+  background-color: rgba(128, 128, 128, 10%);
+  border-radius: 8px;
+  box-sizing: border-box;
+  margin: 3px 0;
+  padding: 8px;
+
+  gap: 6px;
+}
+
+html.is-mobile .c-autobuyer-box-row > .l-autobuyer-box__header,
+html.is-mobile .c-autobuyer-box-row > .l-autobuyer-box__title,
+html.is-mobile .c-autobuyer-box-row > .l-autobuyer-box__autobuyers {
+  grid-column: 1 / -1;
+}
+
+html.is-mobile .l-autobuyer-box__header,
+html.is-mobile .l-autobuyer-box__title {
+  width: 100%;
+  min-height: 34px;
+  text-align: left;
+  font-size: 1.3rem;
+  font-weight: bold;
+  box-sizing: border-box;
+  padding-right: 52px;
+}
+
+html.is-mobile .l-autobuyer-box__title br {
+  display: none;
+}
+
+/* stylelint-disable selector-class-pattern */
+html.is-mobile .c-autobuyer-box-row__intervalSlot,
+html.is-mobile .c-autobuyer-box-row__toggleSlot,
+html.is-mobile .c-autobuyer-box-row__checkboxSlot,
+html.is-mobile .c-autobuyer-box-row__optionSlot {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+  align-items: center;
+}
+
+html.is-mobile .c-autobuyer-box-row__intervalSlot:not(:has(*)),
+html.is-mobile .c-autobuyer-box-row__toggleSlot:not(:has(*)),
+html.is-mobile .c-autobuyer-box-row__checkboxSlot:not(:has(*)),
+html.is-mobile .c-autobuyer-box-row__optionSlot:not(:has(*)) {
+  display: none;
+}
+
+/* A labelled field needs the whole width of the card */
+html.is-mobile [class*="c-autobuyer-box-row__"]:has(> :not(input) + .o-autobuyer-input) {
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  text-align: left;
+
+  gap: 2px 6px;
+}
+
+html.is-mobile [class*="c-autobuyer-box-row__"] > :not(input) + .o-autobuyer-input {
+  flex: 0 0 38%;
+  width: 38%;
+}
+
+html.is-mobile [class*="c-autobuyer-box-row__"]:has(> .o-autobuyer-input) > :not(input) {
+  flex: 1 1 0;
+  width: auto;
+  justify-content: flex-start;
+  font-size: 1.1rem;
+}
+
+html.is-mobile [class*="c-autobuyer-box-row__"] > .o-autobuyer-input + div {
+  flex: 1 0 100%;
+}
+
+html.is-mobile .c-autobuyer-buy-box {
+  width: 100%;
+  height: auto;
+  min-height: 54px;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  box-sizing: border-box;
+  margin: 3px 0;
+  padding: 8px;
+}
+
+/* Only a message */
+html.is-mobile .c-autobuyer-box-row:not(:has(.l-autobuyer-box__footer)) {
+  display: block;
+}
+
+/* stylelint-enable selector-class-pattern */
+
+html.is-mobile .c-autobuyer-box-row .l-expanding-control-box {
+  width: 100%;
+}
+
+html.is-mobile .c-autobuyer-box__small-text {
+  font-size: 1.05rem;
+  font-weight: normal;
+}
+
+html.is-mobile .c-autobuyer-box__mode-select {
+  height: auto;
+  min-height: 44px;
+  font-size: 1.1rem;
+  box-sizing: border-box;
+  padding: 4px;
+}
+
+html.is-mobile .c-autobuyer-box__mode-select-header {
+  height: 50px;
+}
+
+html.is-mobile .o-autobuyer-input {
+  width: 100%;
+  height: 44px;
+}
+
+html.is-mobile .o-autobuyer-btn {
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  font-size: 1.1rem;
+  margin: 0;
+  padding: 4px;
+}
+
+html.is-mobile .o-autobuyer-toggle-checkbox {
+  min-height: 44px;
+  font-size: 1.1rem;
+}
+
+html.is-mobile .o-autobuyer-toggle-checkbox input {
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+}
+
+/* On/off switch: the visible box is small, the area reacting to touch is not */
+html.is-mobile .l-autobuyer-box__footer {
+  display: flex;
+  width: 48px;
+  height: 46px;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  justify-content: flex-end;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+html.is-mobile .o-autobuyer-toggle-checkbox__label {
+  width: 30px;
+  height: 30px;
+  font-size: 1.4rem;
+  border-top-right-radius: 7px;
+  border-bottom-left-radius: 10px;
+  pointer-events: none;
+}
+
+html.is-mobile .l-autobuyer-box__autobuyers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+
+  gap: 6px;
+}
+
+html.is-mobile .c-autobuyer-box-slot {
+  min-height: 48px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 6px;
+
+  gap: 4px;
+}
+
+html.is-mobile .l-autobuyer-box__autobuyers > .c-autobuyer-box-slot {
+  align-items: flex-start;
+  text-align: left;
+  padding-right: 40px;
+}
+
+html.is-mobile .l-autobuyer-box__autobuyers br,
+html.is-mobile .l-autobuyer-singlet-group br {
+  display: none;
+}
+
+html.is-mobile .l-autobuyer-singlet-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 3px;
+
+  gap: 6px;
+}
+
+html.is-mobile .l-autobuyer-singlet-group > .c-autobuyer-box-row {
+  display: block;
+  text-align: left;
+  font-size: 1.15rem;
+  margin: 0;
+  padding: 8px 40px 8px 8px;
+}
+
+html.is-mobile .c-small-autobuyer-input {
+  height: 36px;
+}
+
+/* #endregion Autobuyers */
+
+/* #region Automator */
+
+html.is-mobile .c-automator-tab {
+  width: 100%;
+  min-width: 0;
+}
+
+html.is-mobile .c-automator-split-pane {
+  height: auto;
+  margin-top: 6px;
+}
+
+html.is-mobile .c-automator-split-pane .vue-splitter-container {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}
+
+/* stylelint-disable selector-class-pattern */
+html.is-mobile .c-automator-split-pane .splitter-pane.vertical {
+  width: 100% !important;
+  height: auto;
+  position: relative;
+  padding: 0;
+}
+
+html.is-mobile .c-automator-split-pane .splitter-paneL > .l-automator-pane {
+  height: 38rem;
+}
+
+html.is-mobile .c-automator-split-pane .splitter-paneR > .l-automator-pane {
+  height: 46rem;
+}
+
+html.is-mobile .c-automator-split-pane .splitter-pane-resizer.vertical {
+  display: none;
+}
+
+html.is-mobile .c-automator-tab--full-screen .c-automator-split-pane {
+  z-index: 6;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+html.is-mobile .c-automator-tab--full-screen .vue-splitter-container {
+  height: 100%;
+}
+
+html.is-mobile .c-automator-tab--full-screen .splitter-pane {
+  flex: 1 1 50%;
+  min-height: 0;
+}
+
+html.is-mobile .c-automator-tab--full-screen .splitter-pane > .l-automator-pane {
+  height: 100%;
+}
+/* stylelint-enable selector-class-pattern */
+
+html.is-mobile .l-automator-pane__content {
+  min-height: 0;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+html.is-mobile .l-automator-button-row {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 34px;
+  padding: 2px;
+}
+
+html.is-mobile .c-automator-control-row {
+  flex-wrap: wrap;
+}
+
+html.is-mobile .c-button-group {
+  flex-wrap: wrap;
+}
+
+html.is-mobile .c-automator__button {
+  width: 36px;
+  height: 44px;
+  font-size: 1.3rem;
+  box-sizing: border-box;
+  margin: 2px 1px;
+}
+
+html.is-mobile .c-slider-toggle-button {
+  height: 44px;
+}
+
+html.is-mobile .l-automator-pane {
+  overflow: hidden;
+}
+
+html.is-mobile .l-automator-editor .CodeMirror {
+  height: 100%;
+  min-height: 0;
+}
+
+html.is-mobile .l-automator__expand-corner {
+  position: static;
+  margin-left: auto;
+}
+
+html.is-mobile .l-automator__script-names {
+  min-width: 0;
+}
+
+html.is-mobile .c-automator-docs-script-select {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+  height: 44px;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+html.is-mobile .c-automator-docs {
+  overflow-wrap: anywhere;
+  font-size: 1.25rem;
+
+  overscroll-behavior: contain;
+}
+
+/* Command blocks: palette above its explanation so that it stays close to the editor */
+html.is-mobile .c-automator-docs > .o-drag-cancel-region {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}
+
+html.is-mobile .c-automator-docs .block-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 8px;
+
+  gap: 4px;
+  order: -1;
+}
+
+html.is-mobile .o-automator-block-list {
+  width: 100%;
+  height: 44px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 2px;
+}
+
+html.is-mobile .c-automator-blocks {
+  width: max-content;
+  min-width: 100%;
+}
+
+html.is-mobile .c-automator-block-row select,
+html.is-mobile .c-automator-block-row input {
+  min-height: 0;
+}
+
+html.is-mobile .l-single-definition-container {
+  padding: 4px 0;
+}
+
+html.is-mobile .c-define-textbox {
+  min-width: 0;
+}
+
+html.is-mobile .c-delete-button {
+  flex: 0 0 40px;
+  margin-right: 0;
+}
+
+html.is-mobile .l-automator-points-list-container {
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+html.is-mobile .l-automator-points-list-side-col,
+html.is-mobile .l-automator-points-list-center-col {
+  width: 100%;
+  box-sizing: border-box;
+
+  gap: 6px;
+}
+
+html.is-mobile .c-automator-points-list-cell {
+  height: auto;
+  box-sizing: border-box;
+}
+
+/* #endregion Automator */
+
+/* #region Challenges */
+
+html.is-mobile .l-challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  width: 100%;
+  margin-top: 6px;
+  padding: 0;
+
+  gap: 8px;
+}
+
+html.is-mobile .l-challenge-grid__cell {
+  min-width: 0;
+  margin: 0;
+}
+
+html.is-mobile .c-challenge-box {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  border-radius: 8px;
+  margin: 0;
+  padding: 10px 10px 10px 44px;
+
+  gap: 8px;
+}
+
+html.is-mobile .c-challenge-box > .l-hint-text--challenge {
+  top: 8px;
+  left: 8px;
+}
+
+html.is-mobile .l-challenge-box__fill {
+  display: none;
+}
+
+html.is-mobile .l-challenge-box > * {
+  max-width: 100%;
+}
+
+html.is-mobile .l-challenge-box__bottom--infinity {
+  height: auto;
+}
+
+/* The completion progress is drawn over the button with a width based on the button being 15rem */
+html.is-mobile .c-challenge-box--eternity > div:has(> .o-challenge-btn) {
+  position: relative;
+}
+
+html.is-mobile .c-challenge-box--eternity > div:has(> .o-challenge-btn) > div {
+  height: 100% !important;
+}
+
+html.is-mobile .c-challenge-box--eternity .o-challenge-btn {
+  min-height: 44px;
+  margin: 0;
+}
+
+html.is-mobile .c-challenge-box > .o-challenge-btn {
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  margin: 0;
+}
+
+/* #endregion Challenges */
+
+/* #region Infinity */
+
+html.is-mobile .l-infinity-upgrades-tab {
+  gap: 6px;
+}
+
+html.is-mobile .l-infinity-upgrades-tab__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  margin-top: 6px;
+
+  gap: 10px 6px;
+}
+
+html.is-mobile .c-infinity-upgrade-grid__column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 8px;
+  margin: 0;
+  padding: 0;
+
+  gap: 6px;
+}
+
+html.is-mobile .o-infinity-upgrade-btn {
+  width: 100%;
+  height: auto;
+  min-height: 9rem;
+  font-size: 1.05rem;
+  border-radius: 6px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 6px 4px;
+}
+
+html.is-mobile .l-infinity-upgrades-bottom-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  margin-top: 4px;
+
+  gap: 6px;
+}
+
+html.is-mobile .l-infinity-upgrades-bottom-row .l-infinity-upgrade-grid__cell,
+html.is-mobile .l-infinity-upgrades-bottom-row .l-infinity-upgrades-tab__mult-btn {
+  margin: 0;
+}
+
+html.is-mobile .l-break-infinity-upgrade-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+
+  gap: 6px;
+}
+
+html.is-mobile .l-break-infinity-upgrade-grid__row {
+  display: contents;
+}
+
+html.is-mobile .l-break-infinity-upgrade-grid__cell {
+  margin: 0;
+}
+
+html.is-mobile .c-replicanti-description {
+  font-size: 1.25rem;
+  margin: 6px 0;
+}
+
+html.is-mobile .c-replicanti-description__accent {
+  font-size: 1.8rem;
+}
+
+html.is-mobile .l-replicanti-upgrade-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  margin: 4px 0;
+
+  gap: 6px;
+}
+
+html.is-mobile .l-replicanti-upgrade-button {
+  margin: 0;
+}
+
+html.is-mobile .o-primary-btn--replicanti-upgrade {
+  width: 100%;
+  height: auto;
+  min-height: 64px;
+  font-size: 1.1rem;
+  box-sizing: border-box;
+  padding: 6px 4px;
+}
+
+html.is-mobile .o-primary-btn--replicanti-galaxy {
+  width: 100%;
+  height: auto;
+  min-height: 64px;
+  box-sizing: border-box;
+}
+
+html.is-mobile .o-primary-btn--replicanti-galaxy-toggle {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* #endregion Infinity */
+
+/* #region Time Studies */
+
+html.is-mobile .l-time-study-tree-container {
+  display: block;
+  overflow-x: auto;
+  width: calc(100% + 16px);
+  box-sizing: border-box;
+  margin: 0 -8px;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+html.is-mobile .l-time-studies-tab__tree {
+  margin: 1.8rem auto 16rem;
+}
+
+html.is-mobile .l-hint-text--time-study {
+  white-space: nowrap;
+  top: -1.4rem;
+  font-size: 1rem;
+}
+
+html.is-mobile .l-time-study {
+  width: 10.9rem;
+  height: 11rem;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  box-sizing: border-box;
+  padding: 2px;
+}
+
+html.is-mobile .o-time-study--small {
+  width: 10.2rem;
+}
+
+html.is-mobile .time-theorem-buttons {
+  width: 100%;
+  bottom: calc(var(--mobile-bottom-bar) + env(safe-area-inset-bottom));
+}
+
+html.is-mobile .ttshop-container {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 4px 6px;
+}
+
+html.is-mobile .ttbuttons-row {
+  height: auto !important;
+  align-items: stretch;
+
+  gap: 4px;
+}
+
+html.is-mobile .ttbuttons-bottom-row-hide {
+  display: none;
+}
+
+html.is-mobile .ttbuttons-top-row {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+html.is-mobile .timetheorems {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+html.is-mobile .l-load-tree-area {
+  display: contents;
+}
+
+html.is-mobile .l-tree-load-button-wrapper {
+  gap: 2px;
+}
+
+html.is-mobile .c-ttshop__save-load-text {
+  display: none;
+}
+
+html.is-mobile .l-tt-save-load-btn {
+  height: 44px;
+  min-width: 34px;
+  font-size: 1.2rem;
+  padding: 0 4px;
+}
+
+html.is-mobile .ttbuttons-top-row > .l-tt-save-load-btn {
+  width: 44px;
+}
+
+html.is-mobile .tt-gen-container {
+  flex: 1 0 100%;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+/* Placed relative to the whole shop instead of its button, so that it stays on the screen for every slot */
+html.is-mobile .l-tt-save-load-btn__wrapper {
+  position: static;
+  margin: 0;
+}
+
+html.is-mobile .l-tt-save-load-btn__menu {
+  right: 6px;
+  left: auto;
+  z-index: 3;
+  transform: translateY(-100%);
+}
+
+html.is-mobile .l-tt-save-load-btn__menu::after {
+  display: none;
+}
+
+html.is-mobile .c-tt-save-load-btn__menu-item,
+html.is-mobile .c-tt-save-load-btn__menu-item__hover-option {
+  min-height: 40px;
+  line-height: 24px;
+  box-sizing: border-box;
+  padding: 8px 14px;
+}
+
+html.is-mobile .c-tt-save-load-btn__menu-item__hover-options {
+  visibility: visible;
+  position: static;
+  opacity: 1;
+  border: none;
+  transform: none;
+}
+
+html.is-mobile .c-tt-save-load-btn__menu-item__hover-options::after {
+  display: none;
+}
+
+html.is-mobile .l-tt-buy-button {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 1.15rem;
+  margin: 0;
+  padding: 2px;
+}
+
+html.is-mobile .l-tt-buy-max-vbox {
+  flex: 0 0 auto;
+
+  gap: 4px;
+}
+
+html.is-mobile .o-tt-top-row-button,
+html.is-mobile .o-tt-autobuyer-button {
+  flex: 1 1 auto;
+  width: auto;
+  height: auto;
+  min-width: 7rem;
+  min-height: 44px;
+  margin: 0;
+  padding: 2px 8px;
+}
+
+html.is-mobile .ttshop-minimize-btn {
+  width: 40px;
+  height: 44px;
+  font-size: 1.8rem;
+}
+
+/* #endregion Time Studies */
+
+/* #region Eternity */
+
+html.is-mobile .l-eternity-upgrades-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 6px;
+}
+
+html.is-mobile .l-eternity-upgrades-grid__row {
+  display: contents;
+}
+
+html.is-mobile .l-eternity-upgrades-grid > .l-spoon-btn-group,
+html.is-mobile .l-eternity-upgrades-grid > .l-spoon-btn-group ~ div {
+  grid-column: 1 / -1;
+}
+
+html.is-mobile .l-eternity-upgrades-grid__cell {
+  margin: 0;
+}
+
+html.is-mobile .o-eternity-upgrade {
+  width: 100%;
+  height: auto;
+  min-height: 8rem;
+  font-size: 1.05rem;
+  border-radius: 6px;
+  box-sizing: border-box;
+  padding: 6px 4px;
+}
+
+html.is-mobile .l-eternity-milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+
+  gap: 8px 6px;
+}
+
+html.is-mobile .l-eternity-milestone-grid > div:not(.l-eternity-milestone-grid__row) {
+  grid-column: 1 / -1;
+}
+
+html.is-mobile .l-eternity-milestone-grid__row {
+  display: contents;
+}
+
+html.is-mobile .l-eternity-milestone-grid__cell {
+  min-width: 0;
+  margin: 0;
+}
+
+html.is-mobile .o-eternity-milestone__goal {
+  font-size: 1.3rem;
+}
+
+html.is-mobile .o-eternity-milestone__reward {
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 7rem;
+  font-size: 1.05rem;
+  border-radius: 6px;
+  box-sizing: border-box;
+  padding: 6px 4px;
+}
+
+html.is-mobile .l-dilation-tab > span {
+  line-height: 1.5;
+}
+
+html.is-mobile .c-dilation-tab__tachyons,
+html.is-mobile .c-dilation-tab__dilated-time,
+html.is-mobile .c-dilation-tab__dilated-time-income,
+html.is-mobile .c-dilation-tab__galaxy-threshold,
+html.is-mobile .c-dilation-tab__galaxies {
+  font-size: 1.8rem;
+}
+
+html.is-mobile .l-dilation-upgrades-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  margin-top: 8px;
+
+  gap: 6px;
+}
+
+html.is-mobile .l-dilation-upgrades-grid__row {
+  display: contents;
+}
+
+html.is-mobile .l-dilation-upgrades-grid__cell {
+  margin: 0;
+}
+
+html.is-mobile .o-dilation-upgrade {
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 9rem;
+  font-size: 1.05rem;
+  border-radius: 6px;
+  box-sizing: border-box;
+  padding: 6px 4px;
+}
+
+/* #endregion Eternity */
+
+/* #region Achievements */
+
+html.is-mobile .l-achievements-tab {
+  /* 8 per row, as on a wide screen: 16px for the tab and 6px for the row are padding, 14px are gaps */
+  /* stylelint-disable-next-line unit-allowed-list */
+  --achievement-size: min(calc((100vw - 36px) / 8), 90px);
+}
+
+html.is-mobile .c-achievements-tab__header {
+  width: 100%;
+  font-size: 1.2rem;
+  box-sizing: border-box;
+}
+
+html.is-mobile .l-achievement-grid__row {
+  border-radius: 6px;
+  margin-bottom: 4px;
+  padding: 3px;
+
+  gap: 2px;
+}
+
+html.is-mobile .l-achievement-grid__cell {
+  margin: 0;
+}
+
+html.is-mobile .o-achievement {
+  width: var(--achievement-size);
+  height: var(--achievement-size);
+  background-origin: border-box;
+  background-position:
+    calc(var(--achievement-column, 0) * var(--achievement-size) * -1)
+    calc(var(--achievement-row, 0) * var(--achievement-size) * -1) !important;
+  background-size: calc(var(--achievement-size) * 8) auto;
+  border-width: 1px;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+html.is-mobile .o-achievement--hidden {
+  background-size: 100% 100%;
+}
+
+html.is-mobile .l-hint-text--achievement {
+  top: -1px;
+  font-size: 0.9rem;
+}
+
+html.is-mobile .o-achievement__indicator,
+html.is-mobile .o-achievement__reward {
+  width: 1.1rem;
+  height: 1.1rem;
+  font-size: 0.7rem;
+  border-width: 1px;
+}
+
+/* The description is shown in one place above the navigation, so it can never leave the screen */
+html.is-mobile .o-achievement__tooltip,
+html.is-mobile .o-achievement:hover .o-achievement__tooltip {
+  width: auto;
+  position: fixed;
+  right: 8px;
+  bottom: calc(var(--mobile-bottom-bar) + env(safe-area-inset-bottom) + 8px);
+  left: 8px;
+  z-index: 10;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px;
+}
+
+html.is-mobile .o-achievement__tooltip::after {
+  display: none;
+}
+
+/* #endregion Achievements */
+
+/* #region Statistics */
+
+html.is-mobile .c-stats-tab > div {
+  max-width: 100%;
+}
+
+html.is-mobile .c-stats-tab-subheader {
+  height: auto;
+}
+
+html.is-mobile .l-challenge-records-tab {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  font-size: 1.1rem;
+  line-height: 1.5;
+
+  gap: 8px;
+}
+
+html.is-mobile .l-challenge-records-tab__infinity_challenges {
+  margin: 0;
+}
+
+/* Tables of past runs scroll sideways on their own */
+html.is-mobile .c-past-runs-header {
+  min-height: 44px;
+  align-items: center;
+}
+
+html.is-mobile .c-past-runs-header + div {
+  overflow-x: auto;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+html.is-mobile .c-past-runs-header + div .c-row-container > span {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+
+html.is-mobile .l-multiplier-subtab-btn-container {
+  overflow-x: auto;
+  width: 100%;
+  height: auto;
+  justify-content: flex-start;
+  scrollbar-width: none;
+
+  gap: 4px;
+}
+
+html.is-mobile .c-multiplier-subtab-btn {
+  flex: 0 0 auto;
+  width: auto;
+  height: 44px;
+  font-size: 1.1rem;
+  margin: 0;
+  padding: 0 10px;
+}
+
+html.is-mobile .c-list-container {
+  width: 100%;
+}
+
+html.is-mobile .c-symbol-overlay {
+  overflow: hidden;
+  font-size: 20rem;
+}
+
+html.is-mobile .c-multiplier-tab-text-line {
+  font-size: 1.1rem;
+  margin-top: 8px;
+}
+
+html.is-mobile .c-multiplier-entry-container {
+  box-sizing: border-box;
+  padding: 4px;
+}
+
+html.is-mobile .c-stacked-bars {
+  flex: 0 0 auto;
+  width: 2.4rem;
+  margin-right: 4px;
+}
+
+html.is-mobile .c-multiplier-entry-container .c-multiplier-entry-container .c-stacked-bars {
+  width: 1rem;
+}
+
+html.is-mobile .c-info-list {
+  overflow-wrap: anywhere;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+html.is-mobile .c-total-mult {
+  padding-left: 0;
+}
+
+html.is-mobile .c-total-mult > b {
+  min-width: 0;
+}
+
+html.is-mobile .c-display-settings {
+  flex: 0 0 auto;
+  width: auto;
+
+  gap: 4px;
+}
+
+html.is-mobile .c-change-display-btn {
+  width: 44px;
+  margin: 0;
+}
+
+html.is-mobile .c-single-entry {
+  margin: 4px 0;
+  padding: 8px 6px;
+}
+
+html.is-mobile .c-run-page-nav,
+html.is-mobile .c-single-run,
+html.is-mobile .c-legend {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+html.is-mobile .c-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 6px;
+}
+
+html.is-mobile .c-legend-cell {
+  width: auto;
+  font-size: 1.1rem;
+}
+
+/* #endregion Statistics */
+
+/* #region Options */
+
+html.is-mobile .l-options-tab,
+html.is-mobile .l-options-grid {
+  width: 100%;
+  margin-top: 0;
+}
+
+html.is-mobile .l-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-top: 8px;
+
+  gap: 8px;
+}
+
+html.is-mobile .l-options-grid__row {
+  display: contents;
+}
+
+html.is-mobile .l-options-grid__button {
+  width: 100%;
+  height: 56px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html.is-mobile .l-options-grid .o-primary-btn--option {
+  overflow: hidden;
+  width: 100%;
+  height: 56px;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  padding: 4px 6px;
+}
+
+html.is-mobile .l-options-grid .o-primary-btn--option_font-large,
+html.is-mobile .l-options-grid .o-primary-btn--option_font-x-large {
+  font-size: 1.4rem;
+}
+
+html.is-mobile .l-options-grid__button--hidden {
+  display: none;
+}
+
+html.is-mobile .l-options-grid .c-options-tab__hotkeys-link {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+html.is-mobile .l-options-grid .o-primary-btn--input,
+html.is-mobile .l-options-grid .o-primary-btn--input > span {
+  max-width: 100%;
+}
+
+/* An open dropdown covers the ones below it */
+html.is-mobile .l-expanding-control-box:has(.c-indicator-arrow--flipped) {
+  z-index: 6;
+}
+
+html.is-mobile .c-custom-save-name__input {
+  width: 100%;
+  min-height: 30px;
+  padding: 0 4px;
+}
+
+html.is-mobile .l-options-grid .o-primary-btn--slider__slider {
+  align-self: stretch;
+}
+
+html.is-mobile .c-cloud-options-header {
+  margin-top: 16px;
+}
+
+/* #endregion Options */
+
+/* #region Shop */
+
+html.is-mobile .c-shop-disclaimer {
+  width: 100%;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  padding: 8px;
+}
+
+html.is-mobile .shop .c-subtab-option-container {
+  margin-top: 8px;
+}
+
+html.is-mobile .l-shop-buttons-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  margin-top: 8px;
+
+  gap: 8px;
+}
+
+html.is-mobile .c-shop-button-container {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 6px;
+
+  gap: 6px;
+}
+
+html.is-mobile .o-shop-button-multiplier {
+  font-size: 1.15rem;
+}
+
+html.is-mobile .o-shop-button-button {
+  min-height: 44px;
+  padding: 4px 12px;
+}
+
+html.is-mobile .o-shop-button-button__img {
+  height: 26px;
+}
+
+/* #endregion Shop */

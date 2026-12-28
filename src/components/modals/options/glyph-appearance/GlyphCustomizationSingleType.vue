@@ -20,7 +20,7 @@ export default {
   },
   computed: {
     name() {
-      return this.type.capitalize();
+      return localizedName(this.type.capitalize());
     },
     symbols() {
       return GlyphAppearanceHandler.availableSymbols;

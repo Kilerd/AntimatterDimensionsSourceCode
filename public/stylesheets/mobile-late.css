@@ -1,0 +1,1549 @@
+/* Small screen layouts: Reality and Celestial tabs */
+
+/* #region shared */
+
+/* Hover tooltips: tapping an icon shows them docked above the bottom bars instead of running off the screen */
+html.is-mobile .c-game-tab [ach-tooltip]::before {
+  width: auto;
+  position: fixed;
+  right: 12px;
+  bottom: calc(var(--mobile-bottom-bar) + env(safe-area-inset-bottom) + 10px);
+  left: 12px;
+  z-index: 20;
+  font-size: 1.3rem;
+  margin: 0;
+  transform: none;
+}
+
+html.is-mobile .c-game-tab [ach-tooltip]::after {
+  display: none;
+}
+
+/* #endregion shared */
+
+/* #region Reality and Imaginary Upgrades */
+
+html.is-mobile .l-reality-upgrade-grid {
+  margin-top: 0;
+}
+
+html.is-mobile .c-reality-upgrade-infotext,
+html.is-mobile .l-reality-upgrade-grid .c-info-text {
+  box-sizing: border-box;
+  width: 100%;
+  text-align: left;
+  line-height: 1.45;
+  background-color: rgba(128, 128, 128, 10%);
+  border-radius: 8px;
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+}
+
+html.is-mobile .l-reality-upgrade-grid__row,
+html.is-mobile .l-black-hole-upgrade-grid__row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+html.is-mobile .l-reality-upgrade-grid__row > :last-child:nth-child(odd),
+html.is-mobile .l-black-hole-upgrade-grid__row > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+html.is-mobile .l-reality-upgrade-grid .l-spoon-btn-group,
+html.is-mobile .l-black-hole-tab .l-spoon-btn-group {
+  min-width: 0;
+  position: relative;
+}
+
+html.is-mobile .l-reality-upgrade-btn {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 100px;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 8px 6px;
+}
+
+/* The upgrade's name is part of the card */
+html.is-mobile .l-reality-upgrade-btn .l-hint-text--reality-upgrade {
+  width: 100%;
+  position: static;
+  font-size: 1.15rem;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+html.is-mobile .l-reality-upgrade-grid .l--spoon-btn-group__little-spoon-reality-btn,
+html.is-mobile .l-black-hole-tab .l--spoon-btn-group__little-spoon-reality-btn {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 4px 0 0;
+}
+
+/* Shift-clicking isn't possible on a phone, so the lock itself is a button */
+html.is-mobile .o-requirement-lock {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  right: 0;
+  bottom: 0;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  opacity: 0.6;
+  padding: 0;
+  pointer-events: auto;
+}
+
+html.is-mobile .l-reality-upgrade-btn:has(+ .o-requirement-lock) {
+  padding-bottom: 34px;
+}
+
+/* #endregion Reality and Imaginary Upgrades */
+
+/* #region Black Hole */
+
+html.is-mobile .c-black-hole-canvas {
+  width: min(100%, 300px);
+  height: auto;
+}
+
+html.is-mobile .l-black-hole-upgrade-grid {
+  width: 100%;
+  margin-top: 8px;
+}
+
+html.is-mobile .l-black-hole-upgrade-grid h3 {
+  font-size: 1.4rem;
+  margin: 2px 0;
+}
+
+html.is-mobile .l-auto-pause-button {
+  width: auto;
+}
+
+html.is-mobile .l-black-hole-tab .c-black-hole-disabled-description {
+  font-size: 1.7rem;
+}
+
+html.is-mobile .l-black-hole-sliders {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 10px 0;
+  padding: 0 12px;
+}
+
+/* #endregion Black Hole */
+
+/* #region Perks */
+
+html.is-mobile .c-perk-tab__header {
+  width: 100%;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+html.is-mobile .perk-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+
+html.is-mobile .perk-settings > br {
+  display: none;
+}
+
+html.is-mobile .perk-settings > button {
+  box-sizing: border-box;
+  width: 100%;
+  font-size: 1.1rem;
+  margin: 0;
+  padding: 4px;
+}
+
+/* Margins on both sides leave room to scroll the page */
+html.is-mobile .c-perk-network,
+html.is-mobile .l-celestial-navigation {
+  box-sizing: border-box;
+  width: calc(100% - 36px);
+  height: max(300px, 50vh);
+  max-width: 950px;
+  border: 1px solid rgba(128, 128, 128, 40%);
+  border-radius: 8px;
+}
+
+html.is-mobile .c-perk-network .vis-tooltip {
+  display: none;
+}
+
+.c-perk-info {
+  display: none;
+}
+
+html.is-mobile .c-perk-info {
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr) 52px;
+  width: calc(100% - 36px);
+  min-height: 60px;
+  align-items: center;
+  text-align: left;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  color: var(--color-text);
+  background-color: rgba(128, 128, 128, 10%);
+  border-radius: 8px;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 6px 6px 6px 10px;
+}
+
+html.is-mobile .c-perk-info .o-primary-btn {
+  width: 52px;
+  height: 44px;
+  font-size: 1.6rem;
+  padding: 0;
+}
+
+/* #endregion Perks */
+
+/* #region Glyph Alchemy */
+
+html.is-mobile .c-alchemy-resource-info {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 9.5rem;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+html.is-mobile .l-alchemy-circle {
+  overflow: visible;
+  width: min(100% - 48px, 480px) !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  margin: 3.4rem auto;
+}
+
+html.is-mobile .o-alchemy-node {
+  touch-action: manipulation;
+}
+
+/* Extends the touch area without changing how the node looks */
+html.is-mobile .o-alchemy-node::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: -5px;
+}
+
+html.is-mobile .c-pelle-symbol-overlay {
+  font-size: 32rem;
+}
+
+/* #endregion Glyph Alchemy */
+
+/* #region Glyphs */
+
+/* Both columns are merged into a single one, starting with what's needed to equip Glyphs */
+html.is-mobile .l-glyphs-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+html.is-mobile .l-reality-button-column,
+html.is-mobile .l-player-glyphs-column,
+html.is-mobile .l-equipped-glyphs-and-effects-container {
+  display: contents;
+}
+
+html.is-mobile .l-reality-button-column > br {
+  display: none;
+}
+
+html.is-mobile .l-reality-button-column > * {
+  box-sizing: border-box;
+  order: 5;
+  width: 100%;
+  margin: 0;
+}
+
+html.is-mobile .l-player-glyphs-column > .o-teresa-quotes {
+  order: -1;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+html.is-mobile .c-glyph-peek {
+  box-sizing: border-box;
+  order: 0;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+html.is-mobile .l-reality-button-group {
+  box-sizing: border-box;
+  order: 1;
+  height: auto;
+  min-height: 48px;
+  gap: 6px;
+  padding: 0;
+}
+
+html.is-mobile .l-reality-button-group > button {
+  flex: 1 1 0;
+  width: auto;
+  height: auto;
+  min-height: 48px;
+}
+
+html.is-mobile .l-equipped-glyphs {
+  display: grid;
+  box-sizing: border-box;
+  order: 2;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  width: 100%;
+  background-color: rgba(128, 128, 128, 10%);
+  border-radius: 8px;
+  gap: 8px;
+  padding: 8px;
+}
+
+html.is-mobile .l-equipped-glyphs__slots {
+  margin: 0;
+}
+
+html.is-mobile .l-equipped-glyphs__buttons {
+  gap: 6px;
+}
+
+html.is-mobile .l-equipped-glyphs__buttons > button {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 44px;
+  font-size: 1.05rem;
+  margin: 0;
+  padding: 4px;
+}
+
+html.is-mobile .l-glyph-inventory {
+  order: 3;
+  background-color: rgba(128, 128, 128, 10%);
+  border-radius: 8px;
+  padding: 8px 0;
+}
+
+/* The game's rows of 10 slots are shown as two lines of 5 */
+html.is-mobile .l-glyph-inventory__row {
+  display: grid;
+  grid-template-columns: repeat(5, 5rem);
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+html.is-mobile .l-glyph-inventory__slot {
+  margin: 0;
+}
+
+/* Rows without any Glyphs only have to be large enough to drop something there */
+html.is-mobile .l-glyph-inventory__row:not(:has(.l-glyph-component)) {
+  grid-template-columns: repeat(10, 2.4rem);
+  gap: 0.6rem;
+}
+
+html.is-mobile .l-glyph-inventory__row:not(:has(.l-glyph-component)) .l-glyph-inventory__slot {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+html.is-mobile .l-glyph-info-wrapper {
+  order: 4;
+  position: relative;
+}
+
+html.is-mobile .c-glyph-info-options {
+  height: 44px;
+}
+
+html.is-mobile .c-glyph-info-button {
+  box-sizing: border-box;
+  height: 100%;
+}
+
+html.is-mobile .c-current-glyph-effects {
+  overflow: visible;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 12rem;
+  line-height: 1.45;
+  padding: 10px 10px 44px;
+}
+
+html.is-mobile .l-glyph-color-box {
+  position: absolute;
+  inset: auto 0 0 auto;
+}
+
+html.is-mobile .l-glyph-color-box > div {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  position: static;
+  justify-content: center;
+  align-items: center;
+}
+
+html.is-mobile .o-glyph-color-checkbox {
+  width: 30px;
+  height: 30px;
+  font-size: 1.4rem;
+}
+
+html.is-mobile .c-single-glyph-cosmetic {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 0;
+  padding: 8px;
+}
+
+html.is-mobile .c-glyph-info {
+  width: 100%;
+  justify-content: space-between;
+}
+
+html.is-mobile .c-glyph-info-section {
+  min-width: 0;
+  margin: 2px 4px;
+}
+
+html.is-mobile .c-cosmetic-text {
+  flex: 1 1 0;
+  width: auto;
+}
+
+/* The box covers the panels below it on wide screens; its size is set as inline style */
+html.is-mobile .l-glyph-level-factors {
+  box-sizing: border-box;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0;
+  padding: 0;
+}
+
+html.is-mobile .l-glyph-level-factors .l-expanding-control-box__container {
+  box-sizing: border-box;
+  width: 100% !important;
+  position: static;
+  transform: none;
+}
+
+html.is-mobile .l-glyph-level-factors .l-expanding-control-box__button {
+  height: 40px;
+  top: 0;
+}
+
+html.is-mobile .l-glyph-levels-and-weights {
+  font-size: 1.05rem;
+}
+
+html.is-mobile .l-glyph-levels-and-weights__factor {
+  text-align: left;
+  padding-left: 6px;
+}
+
+html.is-mobile .l-glyph-levels-and-weights__operator {
+  padding-left: 4px;
+}
+
+html.is-mobile .l-glyph-levels-and-weights__factor-val {
+  padding-right: 8px;
+  padding-left: 4px;
+}
+
+html.is-mobile .l-glyph-levels-and-weights__adjust-label,
+html.is-mobile .l-glyph-levels-and-weights__adjust-auto {
+  padding-left: 0;
+}
+
+html.is-mobile .c-glyph-levels-and-weights__auto-btn {
+  height: auto;
+  min-height: 34px;
+}
+
+html.is-mobile .l-glyph-sidebar-option-container,
+html.is-mobile .l-glyph-sidebar-tab-container {
+  height: auto;
+}
+
+html.is-mobile .l-glyph-sidebar-button {
+  box-sizing: border-box;
+  height: 46px;
+  min-width: 0;
+  font-size: 1.1rem;
+  margin: 0;
+  padding: 2px;
+}
+
+html.is-mobile .l-glyph-sidebar-panel-size {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 8px;
+}
+
+html.is-mobile .l-glyph-inventory-management {
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+}
+
+html.is-mobile .o-glyph-inventory-management-group {
+  width: 100%;
+  margin: 0;
+}
+
+html.is-mobile .c-glyph-inventory-option {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+html.is-mobile .l-glyph-sidebar-option-container .o-questionmark {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Glyph filter */
+html.is-mobile .c-filter-extra-btns {
+  font-size: 1.5rem;
+}
+
+html.is-mobile .c-filter-extra-btns.c-top-left {
+  right: auto;
+  left: 0;
+}
+
+html.is-mobile .c-filter-extra-btns.c-top-right {
+  right: 0;
+  left: auto;
+}
+
+html.is-mobile .l-top-left-btn,
+html.is-mobile .l-top-right-btn {
+  display: flex;
+  box-sizing: border-box;
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+  align-items: center;
+  margin: 3px;
+  padding: 0;
+}
+
+html.is-mobile .c-glyph-sacrifice-options-container {
+  line-height: 1.6;
+  padding-top: 10px;
+}
+
+html.is-mobile .c-glyph-filter-mode-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+  padding: 0;
+}
+
+html.is-mobile .c-glyph-sacrifice-options__option {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  position: static;
+}
+
+html.is-mobile .c-glyph-sacrifice-options__option__tooltip {
+  display: none;
+}
+
+html.is-mobile .l-glyph-sacrifice-options__advanced-type-select {
+  width: 40px;
+  height: 44px;
+  margin: 4px 2px;
+}
+
+html.is-mobile .l-glyph-sacrifice-options__rarity-slider-div {
+  gap: 14px;
+  padding: 6px 8px;
+}
+
+html.is-mobile .l-auto-sac-type-tab__row-wrapper {
+  min-height: 44px;
+}
+
+html.is-mobile .c-auto-sac-effect-tab__input {
+  width: 44px;
+  height: 36px;
+}
+
+html.is-mobile .l-dock {
+  margin: 0 8px;
+}
+
+html.is-mobile .l-glyph-auto-pick-options__container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+
+html.is-mobile .c-glyph-auto-pick-options__option {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 52px;
+  margin: 0;
+  padding: 4px;
+}
+
+/* Glyph presets */
+html.is-mobile .l-glyph-set-save__header {
+  text-align: left;
+  margin: 0;
+  padding-right: 30px;
+}
+
+html.is-mobile .c-glyph-set-save-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+
+html.is-mobile .c-glyph-set-save-setting-button {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+html.is-mobile .c-glyph-single-set-save {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: center;
+  border-top: 1px solid rgba(128, 128, 128, 30%);
+  gap: 8px;
+  margin: 0;
+  padding: 8px 0;
+}
+
+html.is-mobile .c-glyph-set-preview-area,
+html.is-mobile .c-glyph-single-set-save-flexbox,
+html.is-mobile .c-glyph-sets-save-name__input {
+  width: 100%;
+}
+
+html.is-mobile .c-glyph-sets-save-name__input {
+  height: 36px;
+}
+
+html.is-mobile .c-glyph-single-set-save-flexbox-buttons {
+  gap: 6px;
+}
+
+html.is-mobile .c-glyph-set-save-button {
+  flex: 1 1 0;
+  height: 44px;
+  font-size: 1.1rem;
+  padding: 0;
+}
+
+/* Glyph details are docked above the bottom bars */
+html.is-mobile .l-glyph-tooltip {
+  overflow-y: auto;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 420px;
+  max-height: 55vh;
+  position: fixed;
+  inset: auto 10px calc(var(--mobile-bottom-bar) + env(safe-area-inset-bottom) + 10px) !important;
+  font-size: 1.25rem;
+  margin: 0 auto;
+  padding: 0.6rem;
+  transform: none;
+}
+
+html.is-mobile .c-glyph-tooltip__header {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+}
+
+html.is-mobile .c-glyph-tooltip__header .c-glyph-tooltip__sacrifice {
+  display: inline-block;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  padding: 6px;
+}
+
+/* #endregion Glyphs */
+
+/* #region Celestial Navigation */
+
+html.is-mobile .l-celestial-navigation {
+  display: block;
+  margin: 8px auto;
+  touch-action: none;
+}
+
+/* #endregion Celestial Navigation */
+
+/* #region shared by Celestials */
+
+html.is-mobile .l-mechanics-container,
+html.is-mobile .l-effarig-shop-and-run,
+html.is-mobile .l-enslaved-celestial-tab--inner,
+html.is-mobile .l-ra-non-pets,
+html.is-mobile .l-laitela-mechanics-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: stretch;
+  gap: 10px;
+}
+
+/* #endregion shared by Celestials */
+
+/* #region Teresa */
+
+html.is-mobile .l-teresa-mechanic-container {
+  width: 100%;
+  min-width: 0;
+}
+
+html.is-mobile .c-teresa-unlock {
+  box-sizing: border-box;
+  width: 100%;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin: 0 0 8px;
+  padding: 12px;
+}
+
+html.is-mobile .l-mechanics-container > .l-rm-container {
+  order: -1;
+  margin-top: 8px;
+}
+
+html.is-mobile .c-teresa-pour {
+  width: 100%;
+  min-height: 50px;
+  max-width: 300px;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+/* The milestone descriptions are on the right of the container */
+html.is-mobile .c-rm-store {
+  left: -8.5rem;
+  margin-top: 1.6rem;
+}
+
+html.is-mobile .c-teresa-unlock-description {
+  width: 16rem;
+}
+
+html.is-mobile .c-teresa-shop {
+  box-sizing: border-box;
+  width: 100%;
+  background-color: rgba(128, 128, 128, 10%);
+  border-radius: 8px;
+  gap: 8px;
+  margin: 0;
+  padding: 10px;
+}
+
+html.is-mobile .o-teresa-shop-button {
+  min-height: 60px;
+  font-size: 1.15rem;
+  margin: 0;
+  padding: 8px;
+}
+
+/* #endregion Teresa */
+
+/* #region Effarig */
+
+html.is-mobile .l-effarig-shop {
+  align-items: stretch;
+  gap: 8px;
+}
+
+html.is-mobile .c-effarig-relics {
+  font-size: 1.3rem;
+  line-height: 1.4;
+  padding: 8px 4px 0;
+}
+
+html.is-mobile .c-effarig-relics br:not(:first-of-type),
+html.is-mobile .c-effarig-relic-description br {
+  display: none;
+}
+
+html.is-mobile .c-effarig-relic-description {
+  width: 100%;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+html.is-mobile .c-effarig-shop-button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  font-size: 1.25rem;
+  margin: 0;
+  padding: 10px;
+}
+
+html.is-mobile .l-effarig-run {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+}
+
+html.is-mobile .l-effarig-run-button {
+  width: 13rem;
+  height: 13rem;
+  margin: 1.2rem;
+}
+
+html.is-mobile .c-effarig-run-button {
+  font-size: 8.5rem;
+}
+
+html.is-mobile .l-effarig-tab__reward {
+  text-align: left;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  margin: 6px 0;
+}
+
+html.is-mobile .c-effarig-tab__reward-label {
+  flex: 0 0 8rem;
+  min-width: 0;
+  padding-right: 8px;
+}
+
+html.is-mobile .l-effarig-tab__reward-descriptions {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* #endregion Effarig */
+
+/* #region The Nameless Ones */
+
+html.is-mobile .l-enslaved-run-container {
+  order: 1;
+  margin: 0;
+}
+
+html.is-mobile .c-enslaved-run-button {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 14px 10px;
+}
+
+html.is-mobile .l-enslaved-top-container {
+  flex-direction: column;
+  width: 100%;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+html.is-mobile .l-enslaved-top-container__half {
+  box-sizing: border-box;
+  width: 100%;
+  line-height: 1.4;
+  background-color: rgba(128, 128, 128, 10%);
+  border-radius: 8px;
+  margin: 0;
+  padding: 10px;
+}
+
+html.is-mobile .o-enslaved-mechanic-button {
+  min-height: 56px;
+  font-size: 1.15rem;
+  margin: 8px 0 0;
+  padding: 8px;
+}
+
+html.is-mobile .o-enslaved-stored-time {
+  padding-bottom: 2px;
+}
+
+html.is-mobile .l-enslaved-shop-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+html.is-mobile .l-black-hole-upgrade-grid > .l-enslaved-shop-container {
+  display: block;
+}
+
+html.is-mobile .o-enslaved-shop-button {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 80px;
+  font-size: 1.1rem;
+  margin: 0;
+  padding: 8px;
+}
+
+/* #endregion The Nameless Ones */
+
+/* #region V */
+
+html.is-mobile .c-v-info-text {
+  line-height: 1.45;
+}
+
+html.is-mobile .c-v-unlock-bar {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+/* The hexagons become cards, with the button to start the Reality on top */
+html.is-mobile .l-v-unlocks-container {
+  display: grid;
+  overflow: visible;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+html.is-mobile .l-v-unlocks-container li:nth-child(n) {
+  display: flex;
+  overflow: visible;
+  visibility: visible;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  transform: none;
+}
+
+html.is-mobile .l-v-unlocks-container li:has(.l-placeholder-invisible) {
+  display: none;
+}
+
+html.is-mobile .l-v-unlocks-container li:has(.c-v-run-button) {
+  order: -1;
+  grid-column: 1 / -1;
+}
+
+html.is-mobile .l-v-hexagon {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 150px;
+  position: relative;
+  justify-content: center;
+  line-height: 1.35;
+  border-radius: 8px;
+  gap: 4px;
+  padding: 8px 6px;
+  transform: none;
+}
+
+html.is-mobile .l-v-hexagon p {
+  margin: 0;
+}
+
+html.is-mobile .o-v-unlock-name {
+  font-size: 1.4rem;
+}
+
+html.is-mobile .o-v-unlock-name br {
+  display: none;
+}
+
+html.is-mobile .o-v-unlock-desc {
+  font-size: 1.1rem;
+}
+
+html.is-mobile .c-v-run-button__line {
+  display: none;
+}
+
+html.is-mobile .l-v-reduction {
+  width: 60px;
+  height: 44px;
+}
+
+html.is-mobile .l-v-milestones-grid,
+html.is-mobile .l-v-milestones-grid__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 8px;
+  margin: 0;
+}
+
+html.is-mobile .l-v-milestones-grid__row {
+  display: contents;
+}
+
+html.is-mobile .o-v-milestone {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 90px;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  margin: 0;
+  padding: 8px;
+}
+
+html.is-mobile .o-v-milestone p {
+  margin: 2px 0;
+}
+
+/* #endregion V */
+
+/* #region Ra */
+
+html.is-mobile .c-ra-memory-header {
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+html.is-mobile .l-ra-all-pets-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+html.is-mobile .l-ra-pet-container {
+  float: none;
+  width: 100%;
+}
+
+html.is-mobile .c-ra-pet-header {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 10px;
+}
+
+html.is-mobile .c-ra-pet-title {
+  font-size: 2rem;
+}
+
+/* Memory upgrades on the first line and the button to level up on the second one */
+html.is-mobile .l-ra-pet-middle-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: auto;
+  position: relative;
+  justify-content: stretch;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 0;
+}
+
+html.is-mobile .l-ra-pet-upgrade-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+html.is-mobile .l-ra-pet-upgrade {
+  margin: 0;
+}
+
+html.is-mobile .c-ra-pet-upgrade {
+  box-sizing: border-box;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 44px;
+  position: static;
+  font-size: 1.9rem;
+}
+
+html.is-mobile .c-ra-upgrade-bar {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  width: auto;
+  height: 44px;
+}
+
+html.is-mobile .l-ra-bar-container {
+  height: 44px;
+  margin: 0;
+}
+
+html.is-mobile .c-ra-exp-bar {
+  box-sizing: border-box;
+  height: 44px;
+  margin: 0;
+}
+
+html.is-mobile .c-ra-level-up-btn {
+  box-sizing: border-box;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 44px;
+  position: static;
+}
+
+html.is-mobile .l-ra-pet-milestones {
+  position: relative;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+html.is-mobile .c-ra-upgrade-icon {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  position: static;
+  margin: 0;
+}
+
+/* Relative to the whole card's width rather than to the icon */
+html.is-mobile .l-ra-pet-container .c-ra-pet-upgrade__tooltip {
+  box-sizing: border-box;
+  width: 100%;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 10;
+  margin: 0;
+}
+
+html.is-mobile .c-ra-run-button,
+html.is-mobile .c-ra-remembrance-unlock {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  line-height: 1.4;
+  margin: 0;
+  padding: 14px 10px;
+}
+
+html.is-mobile .c-ra-remembrance-unlock-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 8px;
+}
+
+html.is-mobile .c-ra-pet-remembrance-button {
+  width: 100%;
+  height: auto;
+  min-height: 56px;
+  margin: 0;
+}
+
+/* #endregion Ra */
+
+/* #region Lai'tela */
+
+html.is-mobile .o-laitela-matter-amount {
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+html.is-mobile .c-laitela-singularity-container {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  width: 100%;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  border-radius: 8px;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 10px;
+}
+
+html.is-mobile .c-laitela-singularity-container > div {
+  width: 100%;
+}
+
+html.is-mobile .c-laitela-singularity-container h2 {
+  font-size: 1.5rem;
+  margin: 0 0 6px;
+}
+
+html.is-mobile .c-laitela-singularity {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 60px;
+  padding: 10px;
+}
+
+html.is-mobile .c-laitela-singularity__cap-control {
+  box-sizing: border-box;
+  width: calc(50% - 4px);
+  min-height: 48px;
+  margin: 0 0 6px;
+  padding: 4px;
+}
+
+html.is-mobile .c-laitela-singularity__cap-control:first-child {
+  margin-right: 8px;
+}
+
+html.is-mobile .c-laitela-singularity-container:has(> .c-laitela-automation-toggle) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html.is-mobile .c-laitela-automation-toggle {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+}
+
+html.is-mobile .o-laitela-run-button {
+  box-sizing: border-box;
+  order: 1;
+  width: 100%;
+  height: auto;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  margin: 0;
+  padding: 14px 10px;
+}
+
+html.is-mobile .c-dark-matter-dimension-container {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  padding: 8px;
+}
+
+html.is-mobile .c-dark-matter-dimension-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: auto;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+html.is-mobile .o-dark-matter-dimension-button {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 56px;
+  font-size: 1.1rem;
+  margin: 0;
+  padding: 4px 2px;
+}
+
+html.is-mobile .l-laitela-annihilation-container {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  line-height: 1.4;
+  padding: 8px 4px;
+}
+
+html.is-mobile .l-laitela-annihilation-button {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+}
+
+html.is-mobile .c-laitela-next-milestones {
+  display: grid;
+  order: 2;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  height: auto;
+  gap: 8px;
+  margin: 0;
+}
+
+html.is-mobile .o-laitela-singularity-modal-button {
+  display: flex;
+  box-sizing: border-box;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  justify-content: center;
+  align-items: center;
+}
+
+html.is-mobile .c-laitela-next-milestones .c-laitela-milestone {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 120px;
+  margin: 0;
+}
+
+html.is-mobile .c-laitela-milestone p {
+  margin: 4px 0;
+}
+
+/* #endregion Lai'tela */
+
+/* #region Pelle */
+
+html.is-mobile .pelle-unlock-requirements {
+  box-sizing: border-box;
+  width: 100%;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  padding: 12px;
+}
+
+html.is-mobile .l-pelle-panel-container {
+  box-sizing: border-box;
+  width: 100%;
+  line-height: 1.4;
+  margin: 8px 0;
+  padding: 10px 8px;
+}
+
+html.is-mobile .c-pelle-panel-title {
+  font-size: 1.9rem;
+  margin-bottom: 8px;
+  padding: 6px 40px;
+}
+
+html.is-mobile .l-pelle-panel-container .c-collapse-icon-clickable {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  left: 0;
+  justify-content: center;
+  align-items: center;
+}
+
+html.is-mobile .o-pelle-button {
+  min-height: 44px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+html.is-mobile .l-pelle-content-container > * {
+  max-width: 100%;
+}
+
+/* Galaxy Generator */
+html.is-mobile .c-increase-cap {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 80px;
+  margin: 8px 0;
+  padding: 10px;
+}
+
+html.is-mobile .c-medium-text {
+  font-size: 1.5rem;
+}
+
+html.is-mobile .c-galaxies-amount,
+html.is-mobile .c-big-text {
+  font-size: 1.9rem;
+}
+
+html.is-mobile .c-generator-unlock-button {
+  height: auto;
+  padding: 1.5rem;
+}
+
+/* Strikes and Rifts */
+html.is-mobile .c-pelle-bar-container {
+  width: 100%;
+}
+
+html.is-mobile .c-pelle-single-bar {
+  width: 100%;
+}
+
+html.is-mobile .c-pelle-rift {
+  align-items: stretch;
+  margin-top: 10px;
+  padding: 8px;
+}
+
+html.is-mobile .c-pelle-rift-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+html.is-mobile .c-pelle-rift-status {
+  width: 100%;
+}
+
+html.is-mobile .c-pelle-rift-fill-status .c-pelle-rift-name-header {
+  display: none;
+}
+
+html.is-mobile .c-pelle-rift-name-header {
+  margin: 0;
+}
+
+html.is-mobile .c-pelle-rift-rift-info-container {
+  height: auto;
+}
+
+/* The strike's details open in place instead of on top of the bar */
+html.is-mobile .c-pelle-strike-container {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  padding: 0 0 8px;
+}
+
+html.is-mobile .c-pelle-strike-container .l-expanding-control-box__container,
+html.is-mobile .c-remnant-factors-container .l-expanding-control-box__container {
+  box-sizing: border-box;
+  position: static;
+  transform: none;
+}
+
+html.is-mobile .c-pelle-strike-container .l-expanding-control-box,
+html.is-mobile .c-remnant-factors-container .l-expanding-control-box {
+  width: 100%;
+  height: auto !important;
+}
+
+html.is-mobile .c-pelle-strike-header {
+  display: flex;
+  min-height: 40px;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  padding: 4px;
+}
+
+html.is-mobile .c-pelle-rift-bar,
+html.is-mobile .l-overflow-hidden {
+  box-sizing: border-box;
+  width: 100%;
+  height: 50px;
+}
+
+html.is-mobile .l-overflow-hidden {
+  top: 0;
+  left: 0;
+  border: none;
+}
+
+html.is-mobile .c-pelle-rift-bar {
+  margin-bottom: 4px;
+}
+
+html.is-mobile .c-pelle-milestone-tooltip {
+  width: 15rem;
+}
+
+/* Upgrades */
+html.is-mobile .c-armageddon-container {
+  box-sizing: border-box;
+  flex-direction: column;
+  width: 100%;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px;
+}
+
+html.is-mobile .c-armageddon-button-container,
+html.is-mobile .c-armageddon-resources-container {
+  width: 100%;
+}
+
+html.is-mobile .l-armageddon-button {
+  padding: 1rem 0.5rem;
+}
+
+html.is-mobile .l-remnant-factors-row {
+  font-size: 0.95rem;
+}
+
+html.is-mobile .l-remnant-factors-col {
+  margin-left: 8px;
+}
+
+html.is-mobile .l-remnant-factors-col--first {
+  flex-shrink: 1;
+  min-width: 0;
+  margin-left: 0;
+}
+
+html.is-mobile .c-pelle-upgrade-container,
+html.is-mobile .l-galaxy-generator-upgrades-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 8px;
+}
+
+html.is-mobile .c-pelle-upgrade {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 9.5rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 8px 6px;
+}
+
+html.is-mobile .c-pelle-upgrade-container > :last-child:nth-child(odd),
+html.is-mobile .l-galaxy-generator-upgrades-container > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* #endregion Pelle */

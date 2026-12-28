@@ -33,7 +33,7 @@ export default {
           "Highest Imaginary Machine cap",
           `${format(MachineHandler.currentIMCap, 2, 2)} iM`],
         [Laitela.isUnlocked, Glyphs.copyForRecords(bestReality.laitelaSet),
-          `Best ${Laitela.displayName} Destabilization`,
+          `Best ${localizedName(Laitela.displayName)} Destabilization`,
           `${TimeSpan.fromSeconds(player.celestials.laitela.fastestCompletion).toStringShort()},
           ${laitelaDim} ${pluralize("Dimension", laitelaDim)} (${formatX(Laitela.realityReward, 2, 2)} DM)`],
       ];

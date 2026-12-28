@@ -12,7 +12,7 @@ export default {
     update() {
       this.shouldDisplay = !player.break && Player.canCrunch;
       if (!this.shouldDisplay) return;
-      this.isModern = player.options.newUI;
+      this.isModern = this.$viewModel.newUI;
       this.smallCrunch = Time.bestInfinityRealTime.totalMinutes <= 1;
     },
     handleClick() {

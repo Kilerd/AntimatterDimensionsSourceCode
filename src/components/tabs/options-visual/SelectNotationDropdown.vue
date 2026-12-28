@@ -3,6 +3,9 @@ export default {
   name: "SelectNotationDropdown",
   computed: {
     notations: () => Notations.all,
+  },
+  methods: {
+    localizedName
   }
 };
 </script>
@@ -16,7 +19,7 @@ export default {
         class="o-primary-btn l-select-notation__item c-select-notation__item"
         @click="notation.setAsCurrent()"
       >
-        {{ notation.name }}
+        {{ localizedName(notation.name) }}
       </div>
     </div>
   </div>

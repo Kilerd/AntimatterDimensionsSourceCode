@@ -37,7 +37,7 @@ export default {
   },
   computed: {
     layout() {
-      return TimeStudyTreeLayout.create(this.layoutType);
+      return TimeStudyTreeLayout.create(this.layoutType, 1, this.$viewModel.isMobile);
     },
     allStudies() {
       return this.layout.studies;
@@ -65,6 +65,10 @@ export default {
     }
   },
   watch: {
+    // The tree is wider than a phone screen and scrolls within its own container there
+    "layout.width"() {
+      this.$nextTick(() => this.centerTree());
+    },
     respec(newValue) {
       player.respec = newValue;
     },
@@ -103,10 +107,17 @@ export default {
     // and we don't want the player to see empty space while it's loading.
     document.body.scrollTop = 0;
   },
+  mounted() {
+    this.centerTree();
+  },
   beforeDestroy() {
     cancelAnimationFrame(this.renderAnimationId);
   },
   methods: {
+    centerTree() {
+      const container = this.$refs.treeContainer;
+      if (container) container.scrollLeft = (container.scrollWidth - container.clientWidth) / 2;
+    },
     update() {
       this.respec = player.respec;
       this.layoutType = STUDY_TREE_LAYOUT_TYPE.current;
@@ -157,40 +168,47 @@ export default {
       </PrimaryButton>
     </div>
     <div
-      class="l-time-study-tree l-time-studies-tab__tree"
-      :style="treeStyleObject"
+      ref="treeContainer"
+      class="l-time-study-tree-container"
     >
-      <component
-        :is="studyComponent(setup.study)"
-        v-for="(setup) in studies"
-        :key="setup.study.type.toString() + setup.study.id.toString()"
-        :setup="setup"
-      />
-      <SecretTimeStudy :setup="layout.secretStudy" />
-      <EnslavedTimeStudy
-        v-if="isEnslaved"
-        :setup="layout.enslavedStudy"
-      />
-      <svg
+      <div
+        class="l-time-study-tree l-time-studies-tab__tree"
         :style="treeStyleObject"
-        class="l-time-study-connection"
       >
-        <TimeStudyConnection
-          v-for="(setup, index) in connections"
-          :key="'connection' + index"
+        <component
+          :is="studyComponent(setup.study)"
+          v-for="(setup) in studies"
+          :key="setup.study.type.toString() + setup.study.id.toString()"
           :setup="setup"
         />
-        <HiddenTimeStudyConnection :setup="layout.secretStudyConnection" />
-        <HiddenTimeStudyConnection
+        <SecretTimeStudy :setup="layout.secretStudy" />
+        <EnslavedTimeStudy
           v-if="isEnslaved"
-          :setup="layout.enslavedStudyConnection"
-          :is-enslaved="isEnslaved"
+          :setup="layout.enslavedStudy"
         />
-      </svg>
+        <svg
+          :style="treeStyleObject"
+          class="l-time-study-connection"
+        >
+          <TimeStudyConnection
+            v-for="(setup, index) in connections"
+            :key="'connection' + index"
+            :setup="setup"
+          />
+          <HiddenTimeStudyConnection :setup="layout.secretStudyConnection" />
+          <HiddenTimeStudyConnection
+            v-if="isEnslaved"
+            :setup="layout.enslavedStudyConnection"
+            :is-enslaved="isEnslaved"
+          />
+        </svg>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-
+.l-time-study-tree-container {
+  display: contents;
+}
 </style>

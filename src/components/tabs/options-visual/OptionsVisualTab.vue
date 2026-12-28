@@ -1,5 +1,6 @@
 <script>
 import ExpandingControlBox from "@/components/ExpandingControlBox";
+import LanguageButton from "@/components/LanguageButton";
 import OpenModalHotkeysButton from "@/components/OpenModalHotkeysButton";
 import OptionsButton from "@/components/OptionsButton";
 import PrimaryToggleButton from "@/components/PrimaryToggleButton";
@@ -15,6 +16,7 @@ export default {
     PrimaryToggleButton,
     ExpandingControlBox,
     OptionsButton,
+    LanguageButton,
     OpenModalHotkeysButton,
     SelectThemeDropdown,
     SelectNotationDropdown,
@@ -34,7 +36,7 @@ export default {
       return `Theme: ${Themes.find(this.theme).displayName()}`;
     },
     notationLabel() {
-      return `Notation: ${this.notation}`;
+      return `Notation: ${localizedName(this.notation)}`;
     },
     sidebarLabel() {
       return `Sidebar (Modern UI): ${this.sidebarResource}`;
@@ -65,6 +67,9 @@ export default {
 <template>
   <div class="l-options-tab">
     <div class="l-options-grid">
+      <div class="l-options-grid__row">
+        <LanguageButton />
+      </div>
       <div class="l-options-grid__row">
         <OptionsButton
           class="o-primary-btn--option_font-large"

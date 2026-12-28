@@ -106,7 +106,7 @@ export default {
       };
     },
     description() {
-      const glyphName = `${this.type.capitalize()}`;
+      const glyphName = localizedName(this.type.capitalize());
       switch (this.type) {
         case "companion":
           return "Companion Glyph";
@@ -115,7 +115,7 @@ export default {
         case "reality":
           return `Pure Glyph of ${glyphName}`;
         default:
-          return `${this.rarityInfo.name} Glyph of ${glyphName}`;
+          return `${localizedName(this.rarityInfo.name)} Glyph of ${glyphName}`;
       }
     },
     isLevelCapped() {

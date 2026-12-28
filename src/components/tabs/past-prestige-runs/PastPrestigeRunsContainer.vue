@@ -60,7 +60,7 @@ export default {
       return this.layer.plural;
     },
     singular() {
-      return this.layer.name;
+      return localizedName(this.layer.name);
     },
     getRuns() {
       return this.layer.getRuns;
@@ -73,7 +73,7 @@ export default {
       this.hasEmptyRecord = this.runs[0][0] === Number.MAX_VALUE;
       this.runs.push(this.averageRun);
       this.isRealityUnlocked = PlayerProgress.current.isRealityUnlocked;
-      this.shown = player.shownRuns[this.singular];
+      this.shown = player.shownRuns[this.layer.name];
       this.resourceType = player.options.statTabResources;
       this.showRate = this.resourceType === RECENT_PRESTIGE_RESOURCE.RATE;
       this.hasChallenges = this.runs.map(r => this.challengeText(r)).some(t => t);
@@ -188,10 +188,10 @@ export default {
     challengeText(run) {
       // Special-case Nameless reality in order to keep this column small and not force a linebreak
       const rawText = run[4];
-      return rawText === "The Nameless Ones" ? "Nameless" : rawText;
+      return rawText === "The Nameless Ones" ? localizedName("Nameless") : localizedChallenge(rawText);
     },
     toggleShown() {
-      player.shownRuns[this.singular] = !player.shownRuns[this.singular];
+      player.shownRuns[this.layer.name] = !player.shownRuns[this.layer.name];
     },
     cellStyle(col, isHeader) {
       let width;

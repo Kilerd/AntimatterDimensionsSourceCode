@@ -42,7 +42,7 @@ export default {
       return this.glyph.type;
     },
     typeCapitalized() {
-      return this.type.capitalize();
+      return localizedName(this.type.capitalize());
     },
     level() {
       return this.glyph.level;

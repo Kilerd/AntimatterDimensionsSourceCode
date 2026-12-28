@@ -41,6 +41,7 @@ export default {
     });
   },
   methods: {
+    localizedName,
     update() {
       this.defaultKeySwap = true;
     },
@@ -93,7 +94,7 @@ export default {
         :class="cosmeticTypeClass(type)"
         @click="setType(type)"
       >
-        {{ type.capitalize() }}
+        {{ localizedName(type.capitalize()) }}
       </PrimaryButton>
     </div>
   </ModalWrapperOptions>

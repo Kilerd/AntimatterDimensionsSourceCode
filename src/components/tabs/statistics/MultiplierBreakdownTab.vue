@@ -129,7 +129,7 @@ export default {
   margin: 0 0.5rem -0.1rem;
   z-index: 1;
   text-align: center;
-  font-family: Typewriter;
+  font-family: Typewriter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   font-size: 1rem;
   font-weight: bold;
   color: var(--color-text);

@@ -5,6 +5,8 @@ import CreditsContainer from "@/components/tabs/celestial-pelle/CreditsContainer
 import FadeAway from "@/components/tabs/celestial-pelle/FadeAway";
 import HowToPlay from "@/components/HowToPlay";
 import ModalProgressBar from "@/components/modals/ModalProgressBar";
+import MobileNavigation from "@/components/ui-modes/mobile/MobileNavigation";
+import MobileTopBar from "@/components/ui-modes/mobile/MobileTopBar";
 import ModernSidebar from "@/components/ui-modes/modern/ModernSidebar";
 import NewGame from "@/components/tabs/celestial-pelle/NewGame";
 import PopupModal from "@/components/modals/PopupModal";
@@ -18,6 +20,8 @@ export default {
   components: {
     HowToPlay,
     TimeTheoremShop,
+    MobileNavigation,
+    MobileTopBar,
     ModernSidebar,
     SaveTimer,
     SpeedrunStatus,
@@ -64,18 +68,26 @@ export default {
       id="notification-container"
       class="l-notification-container"
     />
-    <HowToPlay :style="hideIfMatoFullscreen" />
+    <HowToPlay
+      v-if="!view.isMobile"
+      :style="hideIfMatoFullscreen" />
     <TimeTheoremShop
       v-if="view.subtab === 'studies'"
       class="l-time-studies-tab__tt-shop"
     />
+    <template v-if="view.isMobile">
+      <MobileTopBar :style="hideIfMatoFullscreen" />
+      <MobileNavigation :style="hideIfMatoFullscreen" />
+    </template>
     <ModernSidebar
-      v-if="view.newUI && view.theme !== 'S12'"
+      v-else-if="view.newUI && view.theme !== 'S12'"
       :style="hideIfMatoFullscreen"
     />
-    <SaveTimer :style="hideIfMatoFullscreen" />
+    <SaveTimer
+      v-if="!view.isMobile"
+      :style="hideIfMatoFullscreen" />
     <SpeedrunStatus :style="hideIfMatoFullscreen" />
-    <template v-if="view.theme !== 'S12'">
+    <template v-if="view.isMobile || view.theme !== 'S12'">
       <ModalProgressBar v-if="view.modal.progressBar" />
       <CelestialQuoteModal
         v-else-if="view.quotes.current"

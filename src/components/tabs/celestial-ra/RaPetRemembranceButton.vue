@@ -18,7 +18,7 @@ export default {
       return this.petConfig.pet;
     },
     name() {
-      return this.pet.name;
+      return localizedName(this.pet.name);
     },
     petStyle() {
       return {
