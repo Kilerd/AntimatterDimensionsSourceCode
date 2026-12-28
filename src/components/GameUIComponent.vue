@@ -1,4 +1,6 @@
 <script>
+import { stylesheetUrl } from "@/env";
+
 import BackgroundAnimations from "@/components/BackgroundAnimations";
 import ClassicUi from "@/components/ui-modes/classic/ClassicUi";
 import GameUiComponentFixed from "@/components/GameUiComponentFixed";
@@ -40,7 +42,7 @@ export default {
       return subtab.config.component;
     },
     themeCss() {
-      return `stylesheets/theme-${this.view.theme}.css`;
+      return stylesheetUrl(`theme-${this.view.theme}`);
     }
   }
 };

@@ -1,4 +1,6 @@
 <script>
+import { stylesheetUrl } from "@/env";
+
 import BigCrunchButton from "../BigCrunchButton";
 import HeaderBlackHole from "../HeaderBlackHole";
 import HeaderChallengeDisplay from "../HeaderChallengeDisplay";
@@ -38,6 +40,9 @@ export default {
     };
   },
   computed: {
+    stylesUrl() {
+      return stylesheetUrl(this.isOldUi ? "old-ui" : "new-ui-styles");
+    },
     news() {
       return this.$viewModel.news;
     },
@@ -71,7 +76,7 @@ export default {
     <link
       rel="stylesheet"
       type="text/css"
-      :href="isOldUi ? 'stylesheets/old-ui.css' : 'stylesheets/new-ui-styles.css'"
+      :href="stylesUrl"
     >
     <span
       class="c-s12-close-button"

@@ -19,6 +19,19 @@ function translationHash() {
   return hash.digest("hex");
 }
 
+// Stylesheets are copied without a hash in their name. A CDN or browser may cache them for hours, so their links contain
+// a version which changes together with their content
+function stylesVersion() {
+  const hash = crypto.createHash("md5");
+  const directory = path.join(__dirname, "public/stylesheets");
+  for (const file of fs.readdirSync(directory, { recursive: true }).filter(f => f.endsWith(".css")).sort()) {
+    hash.update(fs.readFileSync(path.join(directory, file)));
+  }
+  return hash.digest("hex").slice(0, 8);
+}
+
+process.env.VUE_APP_STYLES_VERSION = stylesVersion();
+
 module.exports = {
   publicPath: "./",
   lintOnSave: false,

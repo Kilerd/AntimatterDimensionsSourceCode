@@ -1,4 +1,6 @@
 <script>
+import { stylesheetUrl } from "@/env";
+
 import BigCrunchButton from "../BigCrunchButton";
 import GameHeader from "../GameHeader";
 import NewsTicker from "../NewsTicker";
@@ -28,6 +30,7 @@ export default {
     };
   },
   computed: {
+    stylesUrl: () => stylesheetUrl("old-ui"),
     tab: () => Tabs.current,
     news() {
       return this.$viewModel.news;
@@ -54,7 +57,7 @@ export default {
     <link
       rel="stylesheet"
       type="text/css"
-      href="stylesheets/old-ui.css"
+      :href="stylesUrl"
     >
     <BigCrunchButton />
     <template v-if="!bigCrunch">

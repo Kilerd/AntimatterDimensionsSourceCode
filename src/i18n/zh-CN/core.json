@@ -122,8 +122,7 @@
   "src/components/GameUIComponent.vue": {
     "S12Ui": null,
     "ModernUi": null,
-    "ClassicUi": null,
-    "stylesheets/theme-{0}.css": null
+    "ClassicUi": null
   },
   "src/components/GenericDimensionRowText.vue": {
     "(+{0}%/s)": "(+{0}%/秒)"
