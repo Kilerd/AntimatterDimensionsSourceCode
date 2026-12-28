@@ -82,6 +82,7 @@ const NAMES = {
   "Blind": "盲文（空白）",
   "Blobs": "Blob",
   "All": "全部",
+  "ALL": "全部",
   // Glyph rarities, also used as CSS keys
   "Celestial": "天神",
   "Transcendent": "超凡",
