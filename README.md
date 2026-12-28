@@ -2,7 +2,8 @@
 
 [Antimatter Dimensions](https://github.com/IvarK/AntimatterDimensionsSourceCode) 的非官方改版：重做了手机界面，加入简体中文。
 
-- 在线玩：<https://kilerd.github.io/AntimatterDimensionsSourceCode/>（手机浏览器打开后可“添加到主屏幕”）
+- 手机浏览器打开后可“添加到主屏幕”，当作 App 使用。
+- 部署：`docker build -t antimatter-dimensions .`，容器以非 root 用户运行，监听 8080，健康检查 `/healthz`。
 - 语言：选项 → 画面 → 语言，默认简体中文，可切换英文。
 - 存档与官方版本完全互通，可以直接导入、导出。
 - 译文在 `src/i18n/zh-CN/`，术语见 `src/i18n/GLOSSARY.md`；`node build/i18n/extract.js` 查看覆盖率，`--missing` 列出未翻译的文本，`--check` 校验。
