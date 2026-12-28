@@ -220,8 +220,6 @@
   },
   "src/components/tabs/autobuyers/AutobuyerBox.vue": {
     "this Eternity": "（本次永恒）",
-    "Infinity": null,
-    "Eternity": null,
     "Will trigger in {0}": "将在 {0} 后触发",
     "Will trigger ASAP": "将尽快触发",
     "Will trigger at {0} {1}": "将在 {0} {1} 时触发",

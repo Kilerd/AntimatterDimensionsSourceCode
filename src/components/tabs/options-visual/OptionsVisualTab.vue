@@ -71,7 +71,9 @@ export default {
         <LanguageButton />
       </div>
       <div class="l-options-grid__row">
+        <!-- Small screens always use the Modern UI, so the button would only change the choice for wider screens -->
         <OptionsButton
+          v-if="!$viewModel.isMobile"
           class="o-primary-btn--option_font-large"
           onclick="GameOptions.toggleUI()"
         >

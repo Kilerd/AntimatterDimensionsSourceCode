@@ -88,7 +88,7 @@ export default {
     },
     isShowingStateInfo() {
       // Prestiging for a static amount is zero in both AUTO_CRUNCH_MODE and AUTO_ETERNITY_MODE
-      return this.isActive && ["Infinity", "Eternity"].includes(this.autobuyer.name) && this.currMode !== 0;
+      return this.isActive && [Autobuyer.bigCrunch, Autobuyer.eternity].includes(this.autobuyer) && this.currMode !== 0;
     },
     extraInfo() {
       // This logic takes advantage of AUTO_CRUNCH_MODE and AUTO_ETERNITY_MODE being identical

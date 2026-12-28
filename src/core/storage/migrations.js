@@ -1,5 +1,7 @@
 import { deepmergeAll } from "@/utility/deepmerge";
 
+import { achievementIdsByName } from "./achievement-names";
+
 // WARNING: Don't use state accessors and functions from global scope here, that's not safe in long-term
 export const migrations = {
   firstRealityMigration: 13,
@@ -511,10 +513,10 @@ export const migrations = {
     player.achievements = new Set();
     player.secretAchievements = new Set();
     for (const oldId of old) {
-      const achByName = GameDatabase.achievements.normal.find(a => a.name === oldId);
-      if (achByName !== undefined) {
+      const idByName = achievementIdsByName.get(oldId);
+      if (idByName !== undefined) {
         // Legacy format
-        player.achievements.add(achByName.id);
+        player.achievements.add(idByName);
         continue;
       }
       const newId = parseInt(oldId.slice(1), 10);
