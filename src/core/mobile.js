@@ -22,4 +22,6 @@ export const MobileLayout = {
 };
 
 document.documentElement.classList.toggle("is-mobile", query.matches);
+// Only exists on iOS, where the page height works differently when opened from the home screen
+document.documentElement.classList.toggle("is-home-screen", navigator.standalone === true);
 query.addEventListener("change", () => MobileLayout.apply());

@@ -70,8 +70,7 @@ html.is-mobile .c-modal .l-modal-options {
 
 html.is-mobile .l-h2p-modal {
   width: calc(100vw - 46px);
-  height: calc(100vh - 160px);
-  height: calc(100dvh - 160px);
+  height: calc(var(--mobile-height) - 160px);
   margin: 0;
 }
 

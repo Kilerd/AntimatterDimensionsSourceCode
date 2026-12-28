@@ -8,6 +8,8 @@ html.is-mobile {
   --mobile-top-bar: 50px;
   --mobile-bottom-bar: 99px;
   --sidebar-width: 0rem;
+  /* Everything which spans the screen has to use this height, or the bottom bar covers the end of the page */
+  --mobile-height: 100vh;
   /* Most sizes in the game are in rem; this scales them for phones */
   font-size: clamp(9px, 2.82vw, 12px);
   -webkit-text-size-adjust: 100%;
@@ -16,6 +18,25 @@ html.is-mobile {
 
 html.is-mobile.has-quick-actions {
   --mobile-bottom-bar: 157px;
+}
+
+@supports (height: 100dvh) {
+  html.is-mobile {
+    --mobile-height: 100dvh;
+  }
+}
+
+/*
+  When opened from the iOS home screen, percentages and dvh leave out the height of the status bar, although the page
+  starts underneath it. The viewport only covers the whole screen if the document itself is 100vh tall.
+*/
+html.is-mobile.is-home-screen {
+  --mobile-height: 100vh;
+}
+
+html.is-mobile.is-home-screen,
+html.is-mobile.is-home-screen body {
+  height: 100vh;
 }
 
 html.is-mobile body {
@@ -29,12 +50,15 @@ html.is-mobile body {
 
 html.is-mobile .c-game-ui {
   box-sizing: border-box;
-  height: 100vh;
-  height: 100dvh;
+  height: var(--mobile-height);
   padding-top: calc(var(--mobile-top-bar) + env(safe-area-inset-top));
   padding-bottom: calc(var(--mobile-bottom-bar) + env(safe-area-inset-bottom));
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+}
+
+html.is-mobile .c-game-ui--fixed {
+  height: var(--mobile-height);
 }
 
 /* #ui exists twice: the mount point and the game itself */
@@ -42,9 +66,17 @@ html.is-mobile .ui-wrapper {
   width: 100%;
 }
 
+/* Has to grow with its content, as the space for the bottom bar is only added after the end of this element */
+html.is-mobile #page {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 100%;
+}
+
 html.is-mobile .game-container {
   box-sizing: border-box;
   width: 100%;
+  height: auto;
   max-width: 100%;
   margin-top: 0 !important;
   margin-left: 0;
@@ -352,8 +384,7 @@ html.is-mobile .c-modal {
   width: max-content;
   min-width: min(86vw, 340px);
   max-width: calc(100vw - 16px);
-  max-height: calc(100vh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  max-height: calc(var(--mobile-height) - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   overscroll-behavior: contain;
   padding: 12px;
 }
