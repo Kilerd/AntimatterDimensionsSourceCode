@@ -53,7 +53,7 @@
     "Glyphs": "符文",
     "Glyphs are equippable upgrades which can only be unequipped between Realities. Every Reality you are\nallowed to choose one of multiple new random Glyphs to receive; the average quality of your available choices\nis determined by how high some of your resources reached in that Reality.": "符文是可装备的升级，只能在两次现实之间卸下。每次现实时，你可以从多个随机生成的新符文中选择一个；候选符文的平均品质取决于你在该次现实中某些资源达到的高度。",
     "Automator": "自动机",
-    "Automator Overview": "自动机概览",
+    "Automator Overview": "自动机概述",
     "The Automator is a built-in feature that uses a scripting language that allows you to eventually\nfinish Realities completely hands-off with enough upgrades and perks.": "自动机是一项使用脚本语言的内置功能，只要有足够的升级和复兴，你最终可以完全放手，让它自动完成现实。",
     "Black Hole": "黑洞",
     "The Black Hole runs the entire game faster in a periodic cycle. This affects everything in the game up\nto this point and will give similar results to leaving the game open for an equivalent amount of time.": "黑洞会周期性地加快整个游戏的运行速度。它会影响此前的所有内容，效果相当于让游戏多开了一段等量的时间。",
@@ -99,7 +99,7 @@
     "Armageddon": "末日",
     "Armageddon is a Pelle-specific reset which you can perform at any time. This resets your progress to\nthe beginning of the Doomed Reality, but gives Remnants which produce Reality Shards.": "末日是佩勒专属的重置，你可以随时进行。它会将你的进度重置到被毁灭的现实的开端，但会给予残余，残余会产生现实碎片。",
     "Pelle Strikes and Rifts": "佩勒的打击与裂痕",
-    "Pelle Strikes": "佩勒的打击",
+    "Pelle Strikes": "佩勒打击",
     "Upon reaching certain progress milestones within Pelle, a Strike may occur which permanently applies\nanother nerf to the Doomed Reality. Accompanying every Strike is a Rift, which is a mechanic which lets you drain\na different resource in exchange for a boost. These are permanent and remain unlocked after Armageddon.": "在佩勒中达到特定进度里程碑时，可能会触发一次打击，为被毁灭的现实永久附加一项新的削弱。每次打击都伴随着一道裂痕，你可以向其中注入某种资源来换取加成。它们都是永久的，末日后依然保持解锁。"
   },
   "src/core/secret-formula/tabs.js": {
